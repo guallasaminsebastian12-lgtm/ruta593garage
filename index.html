@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com;" />
+  <title>Ruta 593 Garage | Catálogo Hot Wheels</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0066ff;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --sold: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.5; }
+
+    header {
+      border-bottom: 2px solid var(--text);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; }
+    .brand span { color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .controls {
+      max-width: 1200px;
+      margin: 1.5rem auto 1rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .search-box {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .toggle-sold {
+      margin-left: auto;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto 3rem; padding: 0 1rem; }
+    .status-msg { text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+
+    .card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.sold-card { opacity: 0.72; }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge-tipo, .badge-estado {
+      position: absolute;
+      top: 10px;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-tipo { left: 10px; background: rgba(15, 23, 42, 0.88); }
+    .badge-estado { right: 10px; background: var(--sold); }
+
+    .card-body { padding: 1rem; display: flex; flex-direction: column; flex-grow: 1; }
+    .fabricante { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .modelo { font-size: 1.05rem; font-weight: 800; margin: 0.2rem 0 0.5rem; color: var(--text); }
+    .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .precio { font-size: 1.3rem; font-weight: 900; color: var(--text); }
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .btn-wa:hover { background: var(--whatsapp-hover); }
+    .btn-disabled {
+      background: #cbd5e1;
+      color: #475569;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Ruta <span>593</span> Garage</div>
+    <div class="subtitle">Catálogo de Colección • Envíos a todo el Ecuador</div>
+  </header>
+
+  <section class="controls">
+    <input type="text" id="searchInput" class="search-box" maxlength="60" placeholder="Buscar por modelo, marca o código..." />
+    <div class="filters" id="filterContainer">
+      <button class="filter-btn active" data-tipo="Todos">Todos</button>
+      <label class="toggle-sold">
+        <input type="checkbox" id="hideSoldCheckbox" /> Ocultar agotados
+      </label>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="statusMsg" class="status-msg">Cargando catálogo de Ruta 593 Garage...</div>
+    <div id="productGrid" class="grid"></div>
+  </main>
+
+  <footer>Ruta 593 Garage • Actualizado en tiempo real</footer>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTv8TEpaiLnWZe9IxQMBVzXxnziz_8O8KMIBrAz-Dj2Y_9WO8sGfxTg5cJgpmIXS0Kpki3xI_EyKajI/pub?gid=2047294042&single=true&output=csv";
+    const WHATSAPP_NUMBER = "593961323817";
+    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' fill='%23f1f5f9'%3E%3Crect width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='20'%3ESin Foto%3C/text%3E%3C/svg%3E";
+
+    let allProducts = [];
+    let selectedTipo = "Todos";
+
+    function formatPrice(rawPrice) {
+      if (!rawPrice) return "$0.00";
+      const clean = rawPrice.toString().replace(/[^0-9.,]/g, "").replace(",", ".");
+      const num = parseFloat(clean);
+      return isNaN(num) ? "$0.00" : `$${num.toFixed(2)}`;
+    }
+
+    function getSafeImageUrl(url) {
+      if (!url) return FALLBACK_IMG;
+      const trimmed = url.trim();
+      return trimmed.startsWith("https://res.cloudinary.com/") ? trimmed : FALLBACK_IMG;
+    }
+
+    function buildFilters(products) {
+      const container = document.getElementById("filterContainer");
+      const toggleLabel = container.querySelector(".toggle-sold");
+      const tipos = [...new Set(products.map(p => (p.Tipo || "").trim()).filter(Boolean))];
+
+      tipos.forEach(tipo => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn";
+        btn.textContent = tipo;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedTipo = tipo;
+          renderProducts();
+        });
+        container.insertBefore(btn, toggleLabel);
+      });
+
+      container.querySelector('[data-tipo="Todos"]').addEventListener("click", (e) => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        selectedTipo = "Todos";
+        renderProducts();
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const statusMsg = document.getElementById("statusMsg");
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const hideSold = document.getElementById("hideSoldCheckbox").checked;
+
+      const filtered = allProducts.filter(item => {
+        const isSold = (item.Estado || "").toLowerCase().includes("agotado") ||
+                       (item.Estado || "").toLowerCase().includes("vendido") ||
+                       parseInt(item.Stock, 10) <= 0;
+
+        if (hideSold && isSold) return false;
+        if (selectedTipo !== "Todos" && (item.Tipo || "").trim() !== selectedTipo) return false;
+
+        if (query) {
+          const haystack = `${item.modelo} ${item.fabricante} ${item.Tipo} ${item.id}`.toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      grid.replaceChildren();
+
+      if (filtered.length === 0) {
+        statusMsg.style.display = "block";
+        statusMsg.textContent = "No se encontraron modelos con ese filtro.";
+        return;
+      }
+
+      statusMsg.style.display = "none";
+
+      filtered.forEach(item => {
+        const isSold = (item.Estado || "").toLowerCase().includes("agotado") ||
+                       (item.Estado || "").toLowerCase().includes("vendido") ||
+                       parseInt(item.Stock, 10) <= 0;
+
+        const priceFormatted = formatPrice(item.Precio);
+
+        const card = document.createElement("article");
+        card.className = `card ${isSold ? "sold-card" : ""}`;
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "img-wrap";
+
+        if (item.Tipo) {
+          const badgeTipo = document.createElement("span");
+          badgeTipo.className = "badge-tipo";
+          badgeTipo.textContent = item.Tipo.trim();
+          imgWrap.appendChild(badgeTipo);
+        }
+
+        if (isSold) {
+          const badgeSold = document.createElement("span");
+          badgeSold.className = "badge-estado";
+          badgeSold.textContent = "Agotado";
+          imgWrap.appendChild(badgeSold);
+        }
+
+        const img = document.createElement("img");
+        img.src = getSafeImageUrl(item.foto);
+        img.alt = item.modelo || "Hot Wheels";
+        img.loading = "lazy";
+        imgWrap.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const fab = document.createElement("div");
+        fab.className = "fabricante";
+        fab.textContent = (item.fabricante || "Hot Wheels").trim();
+
+        const title = document.createElement("h2");
+        title.className = "modelo";
+        title.textContent = item.modelo.trim();
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = `Cód: #${(item.id || "-").trim()} • Stock: ${isSold ? "0" : (item.Stock || "1").trim()}`;
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const price = document.createElement("span");
+        price.className = "precio";
+        price.textContent = priceFormatted;
+        footer.appendChild(price);
+
+        if (isSold) {
+          const btnDisabled = document.createElement("span");
+          btnDisabled.className = "btn-disabled";
+          btnDisabled.textContent = "Agotado";
+          footer.appendChild(btnDisabled);
+        } else {
+          const message = encodeURIComponent(
+            `Hola Ruta 593 Garage, me interesa este modelo del catálogo:\n• Modelo: ${item.modelo.trim()}\n• Serie: ${(item.Tipo || "").trim()}\n• Precio: ${priceFormatted}`
+          );
+          const link = document.createElement("a");
+          link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "btn-wa";
+          link.textContent = "Pedir por WhatsApp";
+          footer.appendChild(link);
+        }
+
+        body.append(fab, title, meta, footer);
+        card.append(imgWrap, body);
+        grid.appendChild(card);
+      });
+    }
+
+    Papa.parse(CSV_URL, {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: function(results) {
+        allProducts = results.data.filter(row =>
+          row.modelo &&
+          row.modelo.trim().toLowerCase() !== "modelo" &&
+          row.modelo.trim() !== ""
+        );
+        buildFilters(allProducts);
+        renderProducts();
+      },
+      error: function() {
+        document.getElementById("statusMsg").textContent = "Error al cargar el inventario.";
+      }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("hideSoldCheckbox").addEventListener("change", renderProducts);
+  </script>
+</body>
+</html>
