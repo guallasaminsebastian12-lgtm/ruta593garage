@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self';" />
   <title>Ruta 593 Garage | Catálogo Hot Wheels</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" integrity="sha512-dfX5uYVXzyU8+KHqj8bjo7UkOdg18PaOtpa48djpNbZHwExddghZ+ZmzWT06R5v6NSk3ZUfsH6FNEDepLx9hPQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -44,11 +43,7 @@
       flex-direction: column;
       gap: 0.75rem;
     }
-    .search-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+    .search-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .search-box {
       flex: 1 1 220px;
       padding: 0.7rem 0.95rem;
@@ -95,7 +90,6 @@
       cursor: pointer;
     }
 
-    /* Aviso de auto compartido */
     .shared-banner {
       max-width: 900px;
       margin: 0 auto 0.85rem;
@@ -125,7 +119,6 @@
       cursor: pointer;
     }
 
-    /* Cuadrícula de 2 productos por fila */
     .container { max-width: 900px; margin: 0 auto 2rem; padding: 0 0.75rem; }
     .status-msg { text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 0.95rem; }
     .grid {
@@ -207,11 +200,7 @@
       padding-top: 0.6rem;
       border-top: 1px solid var(--border);
     }
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .price-row { display: flex; align-items: center; justify-content: space-between; }
     .precio { font-size: 1.15rem; font-weight: 900; color: var(--text); }
     .in-cart-tag {
       font-size: 0.7rem;
@@ -222,10 +211,7 @@
       border-radius: 4px;
     }
 
-    .action-row {
-      display: flex;
-      gap: 0.35rem;
-    }
+    .action-row { display: flex; gap: 0.35rem; }
     .btn-add {
       flex: 1;
       background: var(--text);
@@ -273,7 +259,6 @@
       .btn-add, .btn-wa-direct { font-size: 0.83rem; padding: 0.55rem 0.75rem; }
     }
 
-    /* Barra flotante del carrito */
     .cart-bar {
       position: fixed;
       bottom: 1rem;
@@ -305,7 +290,6 @@
       font-weight: 700;
     }
 
-    /* Modales (Carrito y Vista Ampliada) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -406,7 +390,6 @@
       text-align: center;
     }
 
-    /* Lightbox imagen */
     .lightbox-card {
       background: #0f172a;
       color: #fff;
@@ -444,7 +427,6 @@
       cursor: pointer;
     }
 
-    /* Toast notificación */
     .toast {
       position: fixed;
       top: 4.5rem;
@@ -504,7 +486,6 @@
 
   <footer>Ruta 593 Garage • Actualizado en tiempo real</footer>
 
-  <!-- Barra flotante carrito -->
   <div class="cart-bar" id="cartBar">
     <div class="cart-bar-info">
       <span class="cart-bar-count" id="cartBarCount">0 autos seleccionados</span>
@@ -513,7 +494,6 @@
     <span class="cart-bar-btn">Ver pedido →</span>
   </div>
 
-  <!-- Modal Carrito -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -532,7 +512,6 @@
     </div>
   </div>
 
-  <!-- Modal Vista Ampliada -->
   <div class="modal-backdrop" id="lightboxModal">
     <div class="lightbox-card">
       <button type="button" class="lightbox-close" id="closeLightbox">&times;</button>
@@ -550,14 +529,14 @@
   <div class="toast" id="toast">Enlace copiado al portapapeles</div>
 
   <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTv8TEpaiLnWZe9IxQMBVzXxnziz_8O8KMIBrAz-Dj2Y_9WO8sGfxTg5cJgpmIXS0Kpki3xI_EyKajI/pub?gid=2047294042&single=true&output=csv";
+    const API_ENDPOINT = "/api/catalogo";
     const WHATSAPP_NUMBER = "593961323817";
     const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' fill='%23f1f5f9'%3E%3Crect width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='20'%3ESin Foto%3C/text%3E%3C/svg%3E";
 
     let allProducts = [];
     let selectedTipo = "Todos";
     let sharedAutoId = new URLSearchParams(window.location.search).get("auto");
-    let cart = {}; // { key: { product, qty } }
+    let cart = {};
 
     function parsePriceNumber(rawPrice) {
       if (!rawPrice) return 0;
@@ -626,7 +605,7 @@
         }
       } else {
         cart[product._key] = { product, qty: 1 };
-        showToast(`Agregado al pedido`);
+        showToast("Agregado al pedido");
       }
       updateCartUI();
       renderProducts();
@@ -746,11 +725,7 @@
       const sortOrder = document.getElementById("sortSelect").value;
       const sharedBanner = document.getElementById("sharedBanner");
 
-      if (sharedAutoId) {
-        sharedBanner.style.display = "block";
-      } else {
-        sharedBanner.style.display = "none";
-      }
+      sharedBanner.style.display = sharedAutoId ? "block" : "none";
 
       let filtered = allProducts.filter(item => {
         if (sharedAutoId) {
@@ -905,7 +880,6 @@
       });
     }
 
-    // Eventos UI
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     document.getElementById("sortSelect").addEventListener("change", renderProducts);
     document.getElementById("hideSoldCheckbox").addEventListener("change", renderProducts);
@@ -965,31 +939,26 @@
       }
     });
 
-    // Carga inicial CSV
-    Papa.parse(CSV_URL, {
-      download: true,
-      header: true,
-      skipEmptyLines: true,
-      complete: function(results) {
-        allProducts = results.data
-          .filter(row =>
-            row.modelo &&
-            row.modelo.trim().toLowerCase() !== "modelo" &&
-            row.modelo.trim() !== ""
-          )
-          .map((row, idx) => ({
-            ...row,
-            _key: getProductKey(row, idx),
-            _priceNum: parsePriceNumber(row.Precio)
-          }));
+    async function loadCatalog() {
+      try {
+        const response = await fetch(API_ENDPOINT);
+        if (!response.ok) throw new Error("Error HTTP");
+        const data = await response.json();
+
+        allProducts = (data.items || []).map((row, idx) => ({
+          ...row,
+          _key: getProductKey(row, idx),
+          _priceNum: parsePriceNumber(row.Precio)
+        }));
 
         buildFilters(allProducts);
         renderProducts();
-      },
-      error: function() {
+      } catch (err) {
         document.getElementById("statusMsg").textContent = "Error al cargar el inventario.";
       }
-    });
+    }
+
+    loadCatalog();
   </script>
 </body>
 </html>
