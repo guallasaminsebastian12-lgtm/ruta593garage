@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite PC EC · Catálogo</title>
+<meta name="description" content="Catálogo de componentes de PC, hardware y periféricos gaming en Quito, Ecuador. Consulta por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== COLORES: cambia aquí para igualar tu logo ====== */
+  :root{
+    --acento:#007cf2;      /* azul del logo */
+    --tinta:#1e1e1e;       /* negro del logo */
+    --fondo:#f7f8fa;
+    --tarjeta:#ffffff;
+    --linea:#e3e6ec;
+    --suave:#667085;
+    --ok:#12805c;
+    --pedido:#b45309;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--tarjeta);border-bottom:1px solid var(--linea)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .marca img{height:52px;width:auto;display:block}
+  .logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.01em;line-height:1.1}
+  .tag{color:var(--suave);font-size:.85rem}
+  .btn-wa{background:var(--acento);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;padding:10px 16px;border-radius:8px;border:0;cursor:pointer;display:inline-block}
+  .btn-wa:hover{filter:brightness(.92)}
+  :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+
+  .tools{padding:24px 0 8px;display:flex;flex-direction:column;gap:14px}
+  .tools .fila{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=search],select{font:inherit;padding:10px 12px;border:1px solid var(--linea);border-radius:8px;background:var(--tarjeta);color:var(--tinta)}
+  input[type=search]{flex:1;min-width:200px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font:inherit;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--linea);background:var(--tarjeta);cursor:pointer;color:var(--tinta)}
+  .chip[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding:16px 0 56px}
+  .card{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .foto{aspect-ratio:4/3;background:#eceef3;display:grid;place-items:center;color:#9aa1b0;font-family:Montserrat,sans-serif;font-size:1.1rem}
+  .foto img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cat{font-size:.8rem;color:var(--suave)}
+  .info h3{font-size:1rem;font-weight:600;line-height:1.3}
+  .desc{font-size:.88rem;color:var(--suave)}
+  .pie{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .precio{font-family:Montserrat,sans-serif;font-size:1.3rem;font-weight:700}
+  .estado{font-size:.78rem;font-weight:600}
+  .estado.disponible{color:var(--ok)} .estado.pedido{color:var(--pedido)} .estado.agotado{color:var(--suave)}
+  .card .btn-wa{text-align:center;margin-top:10px;width:100%}
+  .card.agotado{opacity:.6}
+  .vacio{grid-column:1/-1;text-align:center;color:var(--suave);padding:40px 0}
+
+  footer{border-top:1px solid var(--linea);background:var(--tarjeta);padding:24px 0;font-size:.88rem;color:var(--suave)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <a class="marca" href="#" aria-label="Elite PC EC, inicio">
+        <img src="logo.png" alt="">
+        <span><span class="logo">ELITE PC EC</span><br><span class="tag">Hardware · Gaming · Peripherals</span></span>
+      </a>
+    </div>
+    <a class="btn-wa" id="wa-general" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="fila">
+      <input type="search" id="buscar" placeholder="Buscar producto, marca o modelo" aria-label="Buscar producto">
+      <select id="orden" aria-label="Ordenar">
+        <option value="">Ordenar</option>
+        <option value="asc">Precio: menor a mayor</option>
+        <option value="desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap">Elite PC EC · Quito, Ecuador</div>
+</footer>
+
+<script>
+  /* ====== CONFIGURACIÓN ====== */
+  const WHATSAPP = "593961323817"; // número con código de país, sin + ni espacios
+  // Link CSV de tu Google Sheet publicado (ver instrucciones). Si está vacío se usa RESPALDO.
+  const SHEET_URL = "";
+
+  // Productos de respaldo: se muestran si SHEET_URL está vacío o no carga.
+  const RESPALDO = [
+    {nombre:"Procesador Intel Core Ultra 7 270K (sellado)", categoria:"Procesadores", precio:399, estado:"disponible", desc:"Nuevo y sellado, con garantía de fábrica.", foto:""},
+    {nombre:"Tarjeta de video RTX 4060 8GB", categoria:"Tarjetas de video", precio:329, estado:"disponible", desc:"Ejemplo: cambia el modelo y la descripción.", foto:""},
+    {nombre:"Memoria RAM DDR5 32GB (2x16) 6000MHz", categoria:"Memoria RAM", precio:139, estado:"pedido", desc:"Disponible bajo pedido en 7 a 10 días.", foto:""},
+    {nombre:"SSD NVMe 1TB Gen4", categoria:"Almacenamiento", precio:79, estado:"disponible", desc:"Lectura hasta 7000 MB/s.", foto:""},
+    {nombre:"Teclado mecánico Logitech", categoria:"Periféricos", precio:89, estado:"disponible", desc:"Ejemplo de periférico.", foto:""},
+    {nombre:"Mouse Razer inalámbrico", categoria:"Periféricos", precio:69, estado:"agotado", desc:"Ejemplo de producto agotado.", foto:""}
+  ];
+
+  /* ====== LÓGICA (no necesitas tocar) ====== */
+  const $ = s => document.querySelector(s);
+  const grid = $("#grid"), chips = $("#chips");
+  let PRODUCTOS = [], categoria = "Todos";
+
+  const wa = texto => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  $("#wa-general").href = wa("Hola, vi su catálogo de Elite PC EC y quisiera hacer una consulta.");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const etiqueta = {disponible:"Disponible", pedido:"Bajo pedido", agotado:"Agotado"};
+
+  // Lector de CSV (soporta comillas y comas dentro de un texto)
+  function parseCSV(t){
+    const filas=[]; let f=[], c="", q=false;
+    for(let i=0;i<t.length;i++){
+      const ch=t[i];
+      if(q){ if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++;} else q=false; } else c+=ch; }
+      else if(ch==='"') q=true;
+      else if(ch===','){ f.push(c); c=""; }
+      else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; f.push(c); c=""; filas.push(f); f=[]; }
+      else c+=ch;
+    }
+    if(c!==""||f.length){ f.push(c); filas.push(f); }
+    return filas;
+  }
+
+  // Foto: acepta ruta local (fotos/x.webp), link https o link/ID de Google Drive
+  function urlFoto(v){
+    v=(v||"").trim(); if(!v) return "";
+    const drive=id=>`https://drive.google.com/thumbnail?id=${id}&sz=w800`;
+    if(/^https?:\/\//i.test(v)){
+      const m=v.match(/\/d\/([\w-]{20,})/)||v.match(/[?&]id=([\w-]{20,})/);
+      return m?drive(m[1]):v;
+    }
+    if(/^[\w-]{25,}$/.test(v)) return drive(v);
+    return v.includes(":")?"":v; // bloquea esquemas raros como javascript:
+  }
+
+  function desdeCSV(texto){
+    const filas=parseCSV(texto).filter(r=>r.some(x=>x.trim()));
+    const cab=filas.shift().map(h=>h.trim().toLowerCase());
+    const col=n=>cab.indexOf(n);
+    return filas.map(r=>{
+      const g=n=>(r[col(n)]||"").trim();
+      const precio=parseFloat(g("precio").replace(/[^0-9.,]/g,"").replace(",","."));
+      const estado=g("estado").toLowerCase();
+      return {nombre:g("nombre"), categoria:g("categoria")||"Otros", precio, estado,
+              desc:g("descripcion"), foto:urlFoto(g("foto"))};
+    }).filter(p=>p.nombre && !isNaN(p.precio) && ["disponible","pedido","agotado"].includes(p.estado));
+    // estado "oculto" (o cualquier otro) = el producto no se muestra
+  }
+
+  function buildChips(){
+    const cats=["Todos",...new Set(PRODUCTOS.map(p=>p.categoria))];
+    if(!cats.includes(categoria)) categoria="Todos";
+    chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===categoria}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  }
+  chips.addEventListener("click", e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    categoria=b.dataset.c;
+    chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    render();
+  });
+  $("#buscar").addEventListener("input", render);
+  $("#orden").addEventListener("change", render);
+
+  function render(){
+    const q=$("#buscar").value.trim().toLowerCase();
+    let lista=PRODUCTOS.filter(p=>
+      (categoria==="Todos"||p.categoria===categoria) &&
+      (p.nombre+" "+p.categoria+" "+p.desc).toLowerCase().includes(q));
+    const o=$("#orden").value;
+    if(o) lista.sort((a,b)=>o==="asc"?a.precio-b.precio:b.precio-a.precio);
+
+    grid.innerHTML=lista.length?lista.map(p=>`
+      <article class="card ${p.estado==="agotado"?"agotado":""}">
+        <div class="foto">${p.foto?`<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer">`:esc(p.categoria)}</div>
+        <div class="info">
+          <span class="cat">${esc(p.categoria)}</span>
+          <h3>${esc(p.nombre)}</h3>
+          <p class="desc">${esc(p.desc)}</p>
+          <div class="pie">
+            <span class="precio">$${p.precio}</span>
+            <span class="estado ${p.estado}">${etiqueta[p.estado]||""}</span>
+          </div>
+          <a class="btn-wa" target="_blank" rel="noopener" href="${wa(`Hola, me interesa: ${p.nombre} ($${p.precio}). ¿Sigue disponible?`)}">Consultar por WhatsApp</a>
+        </div>
+      </article>`).join(""):`<p class="vacio">No encontramos productos con esa búsqueda. Escríbenos y lo conseguimos.</p>`;
+  }
+
+  async function cargar(){
+    grid.innerHTML=`<p class="vacio">Cargando productos…</p>`;
+    PRODUCTOS=RESPALDO;
+    if(SHEET_URL){
+      try{
+        const res=await fetch(SHEET_URL,{cache:"no-store"});
+        if(!res.ok) throw new Error(res.status);
+        const lista=desdeCSV(await res.text());
+        if(lista.length) PRODUCTOS=lista;
+      }catch(e){ console.warn("No se pudo leer la hoja, se usa el respaldo", e); }
+    }
+    buildChips(); render();
+  }
+  cargar();
+</script>
+</body>
+</html>
