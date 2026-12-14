@@ -35,6 +35,17 @@
     .brand span { color: var(--accent); }
     .subtitle { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
 
+    .info-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.75rem;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .info-strip strong { color: var(--text); }
+
     .controls {
       max-width: 900px;
       margin: 1.15rem auto 1rem;
@@ -367,6 +378,11 @@
       flex-direction: column;
       gap: 0.6rem;
     }
+    .payment-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
     .modal-total-row { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 900; }
     .btn-checkout {
       width: 100%;
@@ -445,15 +461,19 @@
     }
     .toast.show { opacity: 1; }
 
-    footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; }
+    footer { text-align: center; padding: 1.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="brand">Ruta <span>593</span> Garage</div>
-    <div class="subtitle">Catálogo de Colección • Envíos a todo el Ecuador</div>
+    <div class="subtitle">Catálogo de Colección • Quito y envíos a todo el Ecuador</div>
   </header>
+
+  <div class="info-strip">
+    Pagos aceptados: <strong>Transferencia • Deuna • Efectivo</strong> | Envíos por Servientrega
+  </div>
 
   <section class="controls">
     <div class="search-row">
@@ -484,7 +504,7 @@
     <div id="productGrid" class="grid"></div>
   </main>
 
-  <footer>Ruta 593 Garage • Actualizado en tiempo real</footer>
+  <footer>Ruta 593 Garage • Transferencia, Deuna y Efectivo • Actualizado en tiempo real</footer>
 
   <div class="cart-bar" id="cartBar">
     <div class="cart-bar-info">
@@ -506,6 +526,7 @@
           <span>Total estimado:</span>
           <span id="modalTotalValue">$0.00</span>
         </div>
+        <div class="payment-note">Pagos por Transferencia, Deuna o Efectivo (coordinamos por WhatsApp)</div>
         <button type="button" class="btn-checkout" id="sendCartWaBtn">Enviar pedido por WhatsApp</button>
         <button type="button" class="btn-empty-cart" id="emptyCartBtn">Vaciar carrito</button>
       </div>
