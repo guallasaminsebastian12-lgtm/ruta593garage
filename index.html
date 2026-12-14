@@ -3,983 +3,1589 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self';" />
-  <title>Ruta 593 Garage | Catálogo Hot Wheels</title>
+  <title>Ruta 593 Garage | Catálogo Diecast & Hot Wheels</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0066ff;
-      --accent-hover: #0052cc;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
-      --sold: #dc2626;
+      --bg-page: #F4F5F7;
+      --bg-card: #FFFFFF;
+      --bg-media: #ECEEF2;
+      --charcoal: #18181B;
+      --coral: #FF4D00;
+      --text-main: #111827;
+      --text-muted: #6B7280;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.4; padding-bottom: 5.5rem; }
-
-    header {
-      border-bottom: 2px solid var(--text);
-      padding: 1.15rem 1rem;
-      text-align: center;
-      background: var(--bg);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; }
-    .brand span { color: var(--accent); }
-    .subtitle { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
-
-    .info-strip {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.45rem 0.75rem;
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .info-strip strong { color: var(--text); }
-
-    .controls {
-      max-width: 900px;
-      margin: 1.15rem auto 1rem;
-      padding: 0 0.75rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .search-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-    .search-box {
-      flex: 1 1 220px;
-      padding: 0.7rem 0.95rem;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-
-    .sort-select {
-      padding: 0.7rem 0.85rem;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
-      cursor: pointer;
-    }
-    .sort-select:focus { border-color: var(--accent); }
-
-    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
-    .filter-btn {
-      padding: 0.38rem 0.8rem;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .toggle-sold {
-      margin-left: auto;
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      cursor: pointer;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .shared-banner {
-      max-width: 900px;
-      margin: 0 auto 0.85rem;
-      padding: 0 0.75rem;
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-bottom: 6.5rem;
+      margin: 0;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
-    .shared-banner-inner {
-      background: #eff6ff;
-      border: 1.5px solid var(--accent);
-      color: var(--text);
-      padding: 0.65rem 0.9rem;
-      border-radius: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .btn-clear-shared {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
+
+    .soft-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      box-shadow: 0 4px 20px -2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.03);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
-    .container { max-width: 900px; margin: 0 auto 2rem; padding: 0 0.75rem; }
-    .status-msg { text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 0.95rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.85rem;
-    }
-    @media (min-width: 640px) {
-      .grid { gap: 1.4rem; }
+    .soft-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
     }
 
-    .card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .card.highlighted {
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
-    }
-    .card.sold-card { opacity: 0.72; }
-
-    .img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--surface);
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-      cursor: zoom-in;
-    }
-    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s; }
-    .img-wrap:hover img { transform: scale(1.03); }
-
-    .badge-tipo, .badge-estado {
-      position: absolute;
-      top: 8px;
-      color: #fff;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 0.2rem 0.5rem;
-      border-radius: 5px;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-    .badge-tipo { left: 8px; background: rgba(15, 23, 42, 0.88); }
-    .badge-estado { right: 8px; background: var(--sold); }
-
-    .btn-share {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.28rem 0.5rem;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    .btn-share:hover { border-color: var(--accent); color: var(--accent); }
-
-    .card-body { padding: 0.75rem; display: flex; flex-direction: column; flex-grow: 1; }
-    .fabricante { font-size: 0.7rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
-    .modelo { font-size: 0.9rem; font-weight: 800; margin: 0.15rem 0 0.35rem; color: var(--text); }
-    .meta { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.7rem; }
-
-    .card-footer {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--border);
-    }
-    .price-row { display: flex; align-items: center; justify-content: space-between; }
-    .precio { font-size: 1.15rem; font-weight: 900; color: var(--text); }
-    .in-cart-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: #eff6ff;
-      padding: 0.15rem 0.45rem;
-      border-radius: 4px;
+    .soft-card:active {
+      transform: scale(0.985);
     }
 
-    .action-row { display: flex; gap: 0.35rem; }
-    .btn-add {
-      flex: 1;
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 0.48rem 0.5rem;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .btn-add:hover { background: var(--accent); }
-    .btn-add.added { background: var(--accent); }
-
-    .btn-wa-direct {
-      background: var(--whatsapp);
-      color: #fff;
-      text-decoration: none;
-      padding: 0.48rem 0.6rem;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-wa-direct:hover { background: var(--whatsapp-hover); }
-
-    .btn-disabled {
-      width: 100%;
-      background: #cbd5e1;
-      color: #475569;
-      padding: 0.48rem;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-align: center;
+    .dock-shadow {
+      box-shadow: 0 14px 34px -6px rgba(24, 24, 27, 0.16), 0 4px 12px -2px rgba(24, 24, 27, 0.06);
     }
 
-    @media (min-width: 640px) {
-      .card-body { padding: 1rem; }
-      .modelo { font-size: 1.02rem; }
-      .precio { font-size: 1.28rem; }
-      .btn-add, .btn-wa-direct { font-size: 0.83rem; padding: 0.55rem 0.75rem; }
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .cart-bar {
-      position: fixed;
-      bottom: 1rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 1.5rem);
-      max-width: 600px;
-      background: var(--text);
-      color: #fff;
-      padding: 0.8rem 1rem;
-      border-radius: 12px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
-      z-index: 30;
-      cursor: pointer;
+    .animate-sheet {
+      animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .cart-bar.visible { display: flex; }
-    .cart-bar-info { display: flex; flex-direction: column; }
-    .cart-bar-count { font-size: 0.78rem; color: #94a3b8; font-weight: 600; }
-    .cart-bar-total { font-size: 1.05rem; font-weight: 900; }
-    .cart-bar-btn {
-      background: var(--accent);
-      color: #fff;
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-card {
-      background: var(--bg);
-      width: 100%;
-      max-width: 460px;
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      max-height: 88vh;
-    }
-    .modal-header {
-      padding: 1rem;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-title { font-size: 1.05rem; font-weight: 800; }
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      line-height: 1;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .cart-items {
-      padding: 0.75rem 1rem;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .cart-item-info { flex: 1; min-width: 0; }
-    .cart-item-name { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cart-item-price { font-size: 0.8rem; color: var(--muted); }
-    .qty-controls { display: flex; align-items: center; gap: 0.4rem; }
-    .qty-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .qty-val { font-size: 0.85rem; font-weight: 700; min-width: 18px; text-align: center; }
-
-    .modal-footer {
-      padding: 1rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-    .payment-note {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-align: center;
-    }
-    .modal-total-row { display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 900; }
-    .btn-checkout {
-      width: 100%;
-      background: var(--whatsapp);
-      color: #fff;
-      border: none;
-      padding: 0.75rem;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-checkout:hover { background: var(--whatsapp-hover); }
-    .btn-empty-cart {
-      background: none;
-      border: none;
-      color: var(--sold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .lightbox-card {
-      background: #0f172a;
-      color: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-    }
-    .lightbox-img {
-      width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
-      background: #020617;
-      display: block;
-    }
-    .lightbox-caption {
-      padding: 0.9rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15, 23, 42, 0.8);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .toast {
-      position: fixed;
-      top: 4.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: #fff;
-      padding: 0.55rem 1rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-    }
-    .toast.show { opacity: 1; }
-
-    footer { text-align: center; padding: 1.75rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem; }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-[#FF4D00] selection:text-white">
 
-  <header>
-    <div class="brand">Ruta <span>593</span> Garage</div>
-    <div class="subtitle">Catálogo de Colección • Quito y envíos a todo el Ecuador</div>
+  <!-- Sticky Soft UI Header -->
+  <header class="sticky top-0 z-30 bg-[#F4F5F7]/90 backdrop-blur-xl border-b border-gray-200/70">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3 pb-2.5">
+      <!-- Top Brand Bar -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-[#18181B] text-white flex items-center justify-center font-extrabold text-xs tracking-tighter shadow-sm">
+            593
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#18181B] leading-none">
+                Ruta 593 Garage
+              </h1>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#FF4D00]/10 text-[#FF4D00]">
+                EC
+              </span>
+            </div>
+            <p class="text-[11px] text-gray-500 font-medium mt-0.5">Hot Wheels &amp; Diecast • Quito</p>
+          </div>
+        </div>
+
+        <!-- Live Stock Badge -->
+        <div class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full shadow-sm border border-gray-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="liveStockCount" class="text-xs font-bold text-[#18181B]">11 disponibles</span>
+        </div>
+      </div>
+
+      <!-- Search Bar + Filter Sliders Button -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            maxlength="60"
+            placeholder="Buscar modelo, serie o marca..."
+            class="w-full pl-10 pr-8 py-2.5 bg-white rounded-full text-sm text-[#18181B] placeholder-gray-400 border border-gray-200/80 shadow-sm focus:outline-none focus:border-[#18181B] transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 text-xs font-bold p-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Sliders Filter Button -->
+        <button
+          id="openFilterBtn"
+          type="button"
+          aria-label="Abrir filtros avanzados"
+          class="relative w-10 h-10 rounded-full bg-white border border-gray-200/80 shadow-sm flex items-center justify-center text-[#18181B] hover:bg-gray-50 active:scale-95 transition shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+          <span id="filterActiveDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FF4D00] ring-2 ring-[#F4F5F7]"></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <div class="info-strip">
-    Pagos aceptados: <strong>Transferencia • Deuna • Efectivo</strong> | Envíos por Servientrega
-  </div>
-
-  <section class="controls">
-    <div class="search-row">
-      <input type="text" id="searchInput" class="search-box" maxlength="60" placeholder="Buscar modelo, marca o código..." />
-      <select id="sortSelect" class="sort-select" aria-label="Ordenar por precio">
-        <option value="default">Orden: Destacados</option>
-        <option value="asc">Precio: Menor a mayor</option>
-        <option value="desc">Precio: Mayor a menor</option>
-      </select>
+  <!-- Horizontal Scrollable Trust Capsules -->
+  <section class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3 pb-1">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full text-[11px] font-semibold text-gray-700 shadow-sm border border-gray-100 shrink-0">
+        <span class="w-4 h-4 rounded-full bg-[#18181B] text-white inline-flex items-center justify-center text-[9px]">✓</span>
+        <span>Transferencia • Deuna • Efectivo</span>
+      </div>
+      <div class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full text-[11px] font-semibold text-gray-700 shadow-sm border border-gray-100 shrink-0">
+        <span class="w-4 h-4 rounded-full bg-[#18181B] text-white inline-flex items-center justify-center text-[9px]">✓</span>
+        <span>Blísters protegidos</span>
+      </div>
+      <div class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full text-[11px] font-semibold text-gray-700 shadow-sm border border-gray-100 shrink-0">
+        <span class="w-4 h-4 rounded-full bg-[#18181B] text-white inline-flex items-center justify-center text-[9px]">✓</span>
+        <span>Quito y Servientrega a todo el país</span>
+      </div>
     </div>
-    <div class="filters" id="filterContainer">
-      <button class="filter-btn active" data-tipo="Todos">Todos</button>
-      <label class="toggle-sold">
-        <input type="checkbox" id="hideSoldCheckbox" /> Ocultar agotados
-      </label>
+
+    <!-- Quick 1-Tap Category Pills -->
+    <div id="quickCategoryRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 pb-1">
+      <button type="button" data-linea="Todos" class="quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#18181B] text-white shadow-sm shrink-0 transition">
+        Todos
+      </button>
+      <button type="button" data-linea="Mainline" class="quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200/70 hover:text-[#18181B] shrink-0 transition">
+        Mainline
+      </button>
+      <button type="button" data-linea="Edición Especial" class="quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200/70 hover:text-[#18181B] shrink-0 transition">
+        Edición Especial
+      </button>
+      <button type="button" data-linea="Matchbox" class="quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200/70 hover:text-[#18181B] shrink-0 transition">
+        Matchbox
+      </button>
     </div>
   </section>
 
-  <div class="shared-banner" id="sharedBanner">
-    <div class="shared-banner-inner">
-      <span id="sharedBannerText">Mostrando modelo compartido</span>
-      <button type="button" class="btn-clear-shared" id="clearSharedBtn">Ver todo el catálogo</button>
+  <!-- Shared Direct Link Banner -->
+  <div id="sharedBanner" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 mt-2">
+    <div class="bg-white border border-[#FF4D00]/40 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+      <div class="flex items-center gap-2 text-xs font-semibold text-[#18181B]">
+        <span class="w-2 h-2 rounded-full bg-[#FF4D00]"></span>
+        <span id="sharedBannerText">Viendo pieza compartida</span>
+      </div>
+      <button id="clearSharedBtn" type="button" class="text-xs font-bold text-white bg-[#18181B] px-3 py-1 rounded-full hover:bg-black transition">
+        Ver todos
+      </button>
     </div>
   </div>
 
-  <main class="container">
-    <div id="statusMsg" class="status-msg">Cargando catálogo de Ruta 593 Garage...</div>
-    <div id="productGrid" class="grid"></div>
+  <!-- Active View Indicator (when viewing Favorites tab) -->
+  <div id="favoritesHeaderBanner" class="hidden max-w-5xl mx-auto px-3.5 sm:px-6 mt-2">
+    <div class="flex items-center justify-between bg-white rounded-2xl px-4 py-2.5 shadow-sm border border-gray-100">
+      <div class="flex items-center gap-2">
+        <span class="text-[#FF4D00] text-sm">♥</span>
+        <span class="text-xs font-bold text-[#18181B]">Tus piezas guardadas</span>
+      </div>
+      <button id="backToAllFromFavBtn" type="button" class="text-xs font-semibold text-gray-500 hover:text-[#18181B]">
+        Volver al catálogo
+      </button>
+    </div>
+  </div>
+
+  <!-- Main 2-Column Mobile Product Grid -->
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3">
+    <div id="emptyState" class="hidden soft-card p-8 text-center my-4">
+      <div class="w-12 h-12 rounded-full bg-[#ECEEF2] mx-auto flex items-center justify-center text-gray-400 mb-3">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <p id="emptyStateTitle" class="text-sm font-bold text-[#18181B]">Sin resultados en el garaje</p>
+      <p id="emptyStateSub" class="text-xs text-gray-500 mt-1">Prueba cambiando los filtros o limpiando el buscador.</p>
+      <button id="resetFiltersEmptyBtn" type="button" class="mt-4 bg-[#18181B] text-white text-xs font-bold px-4 py-2 rounded-full">
+        Restablecer filtros
+      </button>
+    </div>
+
+    <!-- Strictly 2 columns on mobile with 12px gap (gap-3), 3-4 cols on desktop -->
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
   </main>
 
-  <footer>Ruta 593 Garage • Transferencia, Deuna y Efectivo • Actualizado en tiempo real</footer>
+  <!-- Floating Bottom Pill Navigation Dock -->
+  <nav aria-label="Navegación principal" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.75rem)] max-w-md">
+    <div class="bg-white/95 backdrop-blur-xl border border-gray-200/80 rounded-full p-1.5 flex items-center justify-between dock-shadow">
+      <!-- 1. Catálogo -->
+      <button
+        id="navCatalogBtn"
+        type="button"
+        class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-[#18181B] font-bold transition"
+      >
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[10px] leading-none">Catálogo</span>
+      </button>
 
-  <div class="cart-bar" id="cartBar">
-    <div class="cart-bar-info">
-      <span class="cart-bar-count" id="cartBarCount">0 autos seleccionados</span>
-      <span class="cart-bar-total" id="cartBarTotal">Total: $0.00</span>
-    </div>
-    <span class="cart-bar-btn">Ver pedido →</span>
-  </div>
-
-  <div class="modal-backdrop" id="cartModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <span class="modal-title">Tu Pedido • Ruta 593 Garage</span>
-        <button type="button" class="modal-close" id="closeCartModal">&times;</button>
-      </div>
-      <div class="cart-items" id="cartItemsList"></div>
-      <div class="modal-footer">
-        <div class="modal-total-row">
-          <span>Total estimado:</span>
-          <span id="modalTotalValue">$0.00</span>
+      <!-- 2. Favoritos -->
+      <button
+        id="navFavBtn"
+        type="button"
+        class="relative flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-gray-500 hover:text-[#18181B] font-semibold transition"
+      >
+        <div class="relative">
+          <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span id="favCountBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#FF4D00] text-white text-[9px] font-extrabold flex items-center justify-center">0</span>
         </div>
-        <div class="payment-note">Pagos por Transferencia, Deuna o Efectivo (coordinamos por WhatsApp)</div>
-        <button type="button" class="btn-checkout" id="sendCartWaBtn">Enviar pedido por WhatsApp</button>
-        <button type="button" class="btn-empty-cart" id="emptyCartBtn">Vaciar carrito</button>
-      </div>
-    </div>
-  </div>
+        <span class="text-[10px] leading-none">Favoritos</span>
+      </button>
 
-  <div class="modal-backdrop" id="lightboxModal">
-    <div class="lightbox-card">
-      <button type="button" class="lightbox-close" id="closeLightbox">&times;</button>
-      <img id="lightboxImg" class="lightbox-img" src="" alt="Vista ampliada" />
-      <div class="lightbox-caption">
+      <!-- 3. Center Primary Pill: Tu Lote (X) -->
+      <button
+        id="navCartBtn"
+        type="button"
+        class="mx-1 px-4 py-2.5 rounded-full bg-[#18181B] hover:bg-black text-white font-bold text-xs flex items-center gap-1.5 shadow-md active:scale-95 transition shrink-0"
+      >
+        <svg class="w-3.5 h-3.5 text-[#FF4D00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span id="dockCartLabel">Tu Lote (0)</span>
+      </button>
+
+      <!-- 4. Envíos / Info -->
+      <button
+        id="navInfoBtn"
+        type="button"
+        class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-gray-500 hover:text-[#18181B] font-semibold transition"
+      >
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span class="text-[10px] leading-none">Envíos</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MODAL 1: BENTO "CAR DETAILS" COLLECTION SHEET
+  ========================================================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] overflow-hidden flex flex-col max-h-[92vh] shadow-2xl animate-sheet">
+      <!-- Top Bar -->
+      <div class="px-4 pt-3.5 pb-2.5 flex items-center justify-between border-b border-gray-100">
+        <button id="closeDetailBtn" type="button" aria-label="Volver" class="w-9 h-9 rounded-full bg-[#F4F5F7] hover:bg-gray-200 flex items-center justify-center text-[#18181B] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Ficha de Colección</span>
+        <button id="detailShareTopBtn" type="button" aria-label="Compartir enlace" class="w-9 h-9 rounded-full bg-[#F4F5F7] hover:bg-gray-200 flex items-center justify-center text-[#18181B] transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- Large Blister Image Box -->
+        <div class="relative bg-[#ECEEF2] rounded-[22px] p-3 flex items-center justify-center overflow-hidden">
+          <span id="detailBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#18181B] shadow-sm">
+            Mainline
+          </span>
+
+          <div class="absolute top-3 right-3 flex items-center gap-1.5">
+            <button id="detailCopyLinkBtn" type="button" title="Copiar enlace directo" class="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#18181B] flex items-center justify-center shadow-sm transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </button>
+            <button id="detailFavBtn" type="button" title="Guardar en favoritos" class="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-gray-500 flex items-center justify-center shadow-sm transition">
+              <svg id="detailFavIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+
+          <img id="detailImg" src="" alt="" class="w-full max-h-[260px] object-contain rounded-xl" />
+        </div>
+
+        <!-- Title & Price Side-by-Side -->
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="detailTitle" class="text-lg font-extrabold text-[#18181B] leading-snug"></h2>
+            <p class="text-xs text-gray-500 font-medium mt-1 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-[#FF4D00] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Quito, Ecuador • Envío Servientrega</span>
+            </p>
+          </div>
+          <div id="detailPrice" class="text-2xl font-extrabold text-[#18181B] shrink-0"></div>
+        </div>
+
+        <!-- 2x2 Bento Key Specs Grid -->
         <div>
-          <div id="lightboxTitle" style="font-weight: 800; font-size: 0.95rem;"></div>
-          <div id="lightboxMeta" style="font-size: 0.78rem; color: #94a3b8;"></div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Especificaciones de Pieza</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Bento 1: Fabricante -->
+            <div class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col gap-1">
+              <div class="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-[#18181B] shadow-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-500 font-medium mt-1">Fabricante</span>
+              <span id="specFabricante" class="text-xs font-extrabold text-[#18181B]"></span>
+            </div>
+
+            <!-- Bento 2: Serie / Tarjeta -->
+            <div class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col gap-1">
+              <div class="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-[#FF4D00] shadow-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-500 font-medium mt-1">Serie / Tarjeta</span>
+              <span id="specSerie" class="text-xs font-extrabold text-[#18181B] leading-tight"></span>
+            </div>
+
+            <!-- Bento 3: Disponibilidad -->
+            <div class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col gap-1">
+              <div class="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-emerald-600 shadow-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-500 font-medium mt-1">Disponibilidad</span>
+              <span id="specStock" class="text-xs font-extrabold text-[#18181B]"></span>
+            </div>
+
+            <!-- Bento 4: Código -->
+            <div class="bg-[#F4F5F7] rounded-2xl p-3 flex flex-col gap-1">
+              <div class="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-[#18181B] shadow-xs">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/>
+                  <line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+                </svg>
+              </div>
+              <span class="text-[11px] text-gray-500 font-medium mt-1">Código Garaje</span>
+              <span id="specCodigo" class="text-xs font-extrabold text-[#18181B]"></span>
+            </div>
+          </div>
         </div>
-        <div id="lightboxPrice" style="font-weight: 900; font-size: 1.1rem; color: #38bdf8;"></div>
+      </div>
+
+      <!-- Fixed Bottom Action Bar inside Detail Modal -->
+      <div class="p-3.5 border-t border-gray-100 bg-white flex items-center gap-2.5">
+        <a
+          id="detailWaDirectBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Consultar por WhatsApp"
+          class="w-12 h-12 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-md transition shrink-0"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+        </a>
+
+        <button
+          id="detailAddCartBtn"
+          type="button"
+          class="flex-1 h-12 rounded-full bg-[#18181B] hover:bg-black text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer"
+        >
+          Agregar al lote • $0.00
+        </button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Enlace copiado al portapapeles</div>
+  <!-- =========================================================
+       MODAL 2: FILTER DRAWER / BOTTOM SHEET
+  ========================================================== -->
+  <div id="filterModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] overflow-hidden flex flex-col max-h-[88vh] shadow-2xl animate-sheet">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#18181B]">Filtrar y Ordenar</h3>
+        <button id="closeFilterBtn" type="button" class="w-8 h-8 rounded-full bg-[#F4F5F7] text-gray-600 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5">
+        <!-- Sort Order -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Ordenar por</label>
+          <div class="grid grid-cols-1 gap-1.5" id="sortOptionsGroup">
+            <button type="button" data-sort="default" class="sort-opt-btn flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-[#18181B] text-white">
+              <span>Destacados del Garaje</span>
+              <span>✓</span>
+            </button>
+            <button type="button" data-sort="asc" class="sort-opt-btn flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-[#F4F5F7] text-gray-700">
+              <span>Precio: menor a mayor</span>
+              <span class="opacity-0">✓</span>
+            </button>
+            <button type="button" data-sort="desc" class="sort-opt-btn flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-[#F4F5F7] text-gray-700">
+              <span>Precio: mayor a menor</span>
+              <span class="opacity-0">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Línea -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Línea</label>
+          <div class="flex flex-wrap gap-2" id="drawerLineaGroup">
+            <button type="button" data-linea="Todos" class="drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#18181B] text-white">Todos</button>
+            <button type="button" data-linea="Mainline" class="drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700">Mainline</button>
+            <button type="button" data-linea="Edición Especial" class="drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700">Edición Especial</button>
+            <button type="button" data-linea="Matchbox" class="drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700">Matchbox</button>
+          </div>
+        </div>
+
+        <!-- Fabricante -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Fabricante</label>
+          <div class="flex flex-wrap gap-1.5" id="drawerBrandGroup"></div>
+        </div>
+
+        <!-- Hide Sold Toggle -->
+        <div class="bg-[#F4F5F7] rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-[#18181B]">Ocultar piezas agotadas</p>
+            <p class="text-[11px] text-gray-500">Mostrar solo modelos listos para envío</p>
+          </div>
+          <input id="hideSoldToggle" type="checkbox" class="w-5 h-5 accent-[#18181B] rounded cursor-pointer" />
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-gray-100 flex items-center gap-2.5 bg-white">
+        <button id="resetAllFiltersBtn" type="button" class="px-4 py-3 rounded-full bg-[#F4F5F7] text-xs font-bold text-gray-700 hover:bg-gray-200 transition">
+          Limpiar
+        </button>
+        <button id="applyFiltersBtn" type="button" class="flex-1 py-3 rounded-full bg-[#18181B] text-white text-xs font-bold shadow-md hover:bg-black transition">
+          Mostrar resultados
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: MULTI-ITEM CART ("TU LOTE") & WHATSAPP CHECKOUT
+  ========================================================== -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] overflow-hidden flex flex-col max-h-[90vh] shadow-2xl animate-sheet">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-[#18181B]">Tu Lote de Colección</h3>
+          <p class="text-[11px] text-gray-500">Reserva directa por WhatsApp • Quito y Servientrega</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="w-8 h-8 rounded-full bg-[#F4F5F7] text-gray-600 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div id="cartFooterSection" class="p-4 border-t border-gray-100 bg-[#F4F5F7]/70 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-gray-500">Total estimado del lote</span>
+          <span id="cartModalTotal" class="text-xl font-extrabold text-[#18181B]">$0.00</span>
+        </div>
+
+        <button
+          id="whatsappCheckoutBtn"
+          type="button"
+          class="w-full py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>Pedir lote por WhatsApp</span>
+        </button>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="text-[11px] text-gray-500">Transferencia • Deuna • Efectivo</span>
+          <button id="clearCartBtn" type="button" class="text-[11px] font-bold text-red-500 hover:underline">
+            Vaciar lote
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: INFO PAGOS Y ENVÍOS
+  ========================================================== -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-[28px] overflow-hidden flex flex-col max-h-[88vh] shadow-2xl animate-sheet">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#18181B]">Pagos y Envíos • Ruta 593 Garage</h3>
+        <button id="closeInfoBtn" type="button" class="w-8 h-8 rounded-full bg-[#F4F5F7] text-gray-600 flex items-center justify-center font-bold text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-3 overflow-y-auto">
+        <div class="bg-[#F4F5F7] rounded-2xl p-3.5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-6 h-6 rounded-full bg-[#18181B] text-white text-xs font-bold flex items-center justify-center">1</span>
+            <h4 class="text-xs font-extrabold text-[#18181B]">Métodos de Pago en Ecuador</h4>
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed pl-8">
+            Aceptamos <strong>Transferencia bancaria</strong> (Pichincha, Produbanco, Guayaquil), <strong>Deuna!</strong> y <strong>Efectivo</strong> en entregas personales coordinadas en Quito.
+          </p>
+        </div>
+
+        <div class="bg-[#F4F5F7] rounded-2xl p-3.5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-6 h-6 rounded-full bg-[#FF4D00] text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h4 class="text-xs font-extrabold text-[#18181B]">Envíos Nacionales Seguros</h4>
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed pl-8">
+            Enviamos a todo el Ecuador mediante <strong>Servientrega</strong>. Cada blíster viaja embalado con protección rígida y burbuja para conservar tarjetas y esquinas intactas.
+          </p>
+        </div>
+
+        <div class="bg-[#F4F5F7] rounded-2xl p-3.5">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <h4 class="text-xs font-extrabold text-[#18181B]">Atención Directa</h4>
+          </div>
+          <p class="text-xs text-gray-600 leading-relaxed pl-8">
+            Escríbenos al <strong>+593 96 132 3817</strong> para confirmar disponibilidad al instante o solicitar fotos adicionales del cartón y burbuja.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-gray-100">
+        <a
+          href="https://wa.me/593961323817?text=Hola%20Ruta%20593%20Garage%2C%20tengo%20una%20consulta%20sobre%20env%C3%ADos%20y%20modelos%20disponibles."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 rounded-full bg-[#18181B] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md"
+        >
+          Chatear por WhatsApp (+593 96 132 3817)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft Floating Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-[#18181B] text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Enlace copiado
+  </div>
 
   <script>
-    const API_ENDPOINT = "/api/catalogo";
     const WHATSAPP_NUMBER = "593961323817";
-    const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='500' fill='%23f1f5f9'%3E%3Crect width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='20'%3ESin Foto%3C/text%3E%3C/svg%3E";
 
-    let allProducts = [];
-    let selectedTipo = "Todos";
+    // Custom high-craft SVG blister illustration builder for each diecast model
+    function createBlisterSvg({ id, shortTitle, series, cardNum, line, brand, bodyColor, stripeColor, wheelAccent, tag, silhouette }) {
+      const isSpecial = line === "Edición Especial";
+      const isMatchbox = line === "Matchbox";
+
+      const headerGradTop = isMatchbox ? "#FF5A1F" : (isSpecial ? "#18181B" : "#0057D9");
+      const headerGradBot = isMatchbox ? "#D93800" : (isSpecial ? "#27272A" : "#003B99");
+      const badgeColor = isSpecial ? "#F59E0B" : (isMatchbox ? "#FDE047" : "#FF4D00");
+      const cardTop = isSpecial ? "#1F2430" : (isMatchbox ? "#27303F" : "#0F2A56");
+      const cardBot = isSpecial ? "#111318" : (isMatchbox ? "#161B24" : "#091730");
+      const brandBanner = isMatchbox ? "MATCHBOX" : (isSpecial ? "SPECIAL EDITION" : "HOT WHEELS");
+
+      let carVector = "";
+      if (silhouette === "muscle") {
+        carVector = `
+          <path d="M52,326 L68,294 L128,286 L176,258 L272,258 L322,290 L350,300 L354,326 L326,330 A26,26 0 0,0 274,330 L132,330 A26,26 0 0,0 80,330 Z" fill="${bodyColor}" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M140,286 L180,265 L264,265 L302,286 Z" fill="#111827" stroke="${stripeColor}" stroke-width="1.5"/>
+          <path d="M88,306 L340,306" stroke="${stripeColor}" stroke-width="4.5" stroke-dasharray="20 6"/>
+        `;
+      } else if (silhouette === "wagon") {
+        carVector = `
+          <path d="M54,326 L64,282 L124,278 L166,254 L298,256 L338,288 L352,302 L352,326 L326,330 A26,26 0 0,0 274,330 L132,330 A26,26 0 0,0 80,330 Z" fill="${bodyColor}" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M134,278 L168,260 L288,261 L320,283 Z" fill="#111827" stroke="${stripeColor}" stroke-width="1.5"/>
+          <path d="M72,308 L344,308" stroke="${stripeColor}" stroke-width="4.5"/>
+        `;
+      } else if (silhouette === "rally") {
+        carVector = `
+          <path d="M56,326 L66,290 L120,283 L164,256 L256,256 L304,285 L346,296 L352,326 L326,330 A26,26 0 0,0 274,330 L132,330 A26,26 0 0,0 80,330 Z" fill="${bodyColor}" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="56,288 78,270 86,288" fill="${stripeColor}"/>
+          <path d="M132,283 L168,262 L248,262 L288,283 Z" fill="#111827"/>
+          <path d="M82,308 L340,308" stroke="${stripeColor}" stroke-width="5"/>
+        `;
+      } else if (silhouette === "roadster") {
+        carVector = `
+          <path d="M54,326 L76,298 L146,294 L182,272 L205,294 L295,292 L348,302 L352,326 L326,330 A26,26 0 0,0 274,330 L132,330 A26,26 0 0,0 80,330 Z" fill="${bodyColor}" stroke="#FFFFFF" stroke-width="2"/>
+          <polygon points="182,272 204,294 176,294" fill="#E0F2FE" opacity="0.85"/>
+          <path d="M86,310 L340,308" stroke="${stripeColor}" stroke-width="4"/>
+        `;
+      } else {
+        // Coupe / Supercar silhouette
+        carVector = `
+          <path d="M50,326 L76,296 L138,283 L192,256 L268,258 L316,288 L354,302 L354,326 L326,330 A26,26 0 0,0 274,330 L132,330 A26,26 0 0,0 80,330 Z" fill="${bodyColor}" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M148,283 L194,262 L262,264 L300,285 Z" fill="#111827" stroke="${stripeColor}" stroke-width="1.5"/>
+          <path d="M88,310 L340,306" stroke="${stripeColor}" stroke-width="4"/>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+          <defs>
+            <linearGradient id="cardBg-${id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${cardTop}"/>
+              <stop offset="100%" stop-color="${cardBot}"/>
+            </linearGradient>
+            <linearGradient id="hdr-${id}" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="${headerGradTop}"/>
+              <stop offset="100%" stop-color="${headerGradBot}"/>
+            </linearGradient>
+            <linearGradient id="plastic-${id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+              <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer Die-Cut Card -->
+          <rect x="8" y="8" width="384" height="484" rx="26" fill="url(#cardBg-${id})" stroke="${isSpecial ? '#F59E0B' : '#CBD5E1'}" stroke-width="3"/>
+
+          <!-- J-Hook Peg Slot -->
+          <rect x="172" y="22" width="56" height="14" rx="7" fill="#ECEEF2" stroke="#94A3B8" stroke-width="1.5"/>
+
+          <!-- Brand Flame Header -->
+          <path d="M24,50 L306,50 L326,80 L306,110 L24,110 Z" fill="url(#hdr-${id})"/>
+          <path d="M24,106 L308,106 L323,83" fill="none" stroke="${badgeColor}" stroke-width="3.5"/>
+          <text x="40" y="88" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-style="italic" font-size="24" letter-spacing="0.8">${brandBanner}</text>
+
+          <!-- Collector Card Number -->
+          <rect x="318" y="52" width="56" height="56" rx="10" fill="#0F172A" stroke="${badgeColor}" stroke-width="1.5"/>
+          <text x="346" y="75" text-anchor="middle" fill="#94A3B8" font-family="sans-serif" font-weight="700" font-size="9">CARD</text>
+          <text x="346" y="95" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="11.5">${cardNum}</text>
+
+          <!-- Subseries & Automaker -->
+          <text x="28" y="140" fill="${badgeColor}" font-family="sans-serif" font-weight="800" font-size="12.5" letter-spacing="1">${series.toUpperCase()}</text>
+          <text x="372" y="140" text-anchor="end" fill="#CBD5E1" font-family="sans-serif" font-weight="700" font-size="11.5">${brand.toUpperCase()}</text>
+
+          <!-- Dynamic Track Stripes -->
+          <line x1="24" y1="215" x2="376" y2="174" stroke="${bodyColor}" stroke-opacity="0.28" stroke-width="16"/>
+          <line x1="24" y1="244" x2="376" y2="202" stroke="${stripeColor}" stroke-opacity="0.25" stroke-width="7"/>
+
+          <!-- Clear Blister Bubble -->
+          <rect x="26" y="164" width="348" height="228" rx="24" fill="url(#plastic-${id})" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="2"/>
+          <path d="M44,179 L154,179" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Livery Pill inside Blister -->
+          <rect x="42" y="186" width="136" height="22" rx="11" fill="#0F172A" fill-opacity="0.82" stroke="${stripeColor}" stroke-width="1.2"/>
+          <text x="110" y="200.5" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.7">${tag}</text>
+
+          <!-- Ground Contact Shadow -->
+          <ellipse cx="204" cy="356" rx="146" ry="10" fill="#000000" fill-opacity="0.6"/>
+
+          <!-- Diecast Vehicle -->
+          ${carVector}
+
+          <!-- Wheels -->
+          <circle cx="106" cy="330" r="23" fill="#0F172A" stroke="#E2E8F0" stroke-width="3"/>
+          <circle cx="106" cy="330" r="12" fill="none" stroke="${wheelAccent}" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <circle cx="106" cy="330" r="4" fill="#FFFFFF"/>
+
+          <circle cx="300" cy="330" r="23" fill="#0F172A" stroke="#E2E8F0" stroke-width="3"/>
+          <circle cx="300" cy="330" r="12" fill="none" stroke="${wheelAccent}" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <circle cx="300" cy="330" r="4" fill="#FFFFFF"/>
+
+          <!-- Bottom Nameplate -->
+          <rect x="26" y="408" width="348" height="62" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+          <text x="42" y="432" fill="#94A3B8" font-family="sans-serif" font-weight="700" font-size="10.5" letter-spacing="0.8">RUTA 593 GARAGE • #${id}</text>
+          <text x="42" y="454" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="15.5">${shortTitle}</text>
+        </svg>
+      `;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    // 12 Authentic Ruta 593 Garage Inventory Items
+    const INVENTORY = [
+      {
+        id: "001",
+        modelo: "'20 Dodge Charger Hellcat",
+        linea: "Mainline",
+        serie: "Muscle Mania (240/250)",
+        fabricante: "Dodge",
+        precio: 4.50,
+        stock: 1,
+        art: { shortTitle: "'20 DODGE CHARGER HELLCAT", cardNum: "240/250", bodyColor: "#EC4899", stripeColor: "#FFFFFF", wheelAccent: "#F472B6", tag: "HEMI V8 • PINK", silhouette: "muscle" }
+      },
+      {
+        id: "002",
+        modelo: "'95 Mazda RX-7 Falken",
+        linea: "Mainline",
+        serie: "HW Drift (177/250)",
+        fabricante: "Mazda",
+        precio: 5.00,
+        stock: 2,
+        art: { shortTitle: "'95 MAZDA RX-7 FALKEN", cardNum: "177/250", bodyColor: "#06B6D4", stripeColor: "#22C55E", wheelAccent: "#38BDF8", tag: "FALKEN DRIFT", silhouette: "coupe" }
+      },
+      {
+        id: "004",
+        modelo: "Camaro Convertible Concept",
+        linea: "Edición Especial",
+        serie: "50th Anniversary '00s (9/10)",
+        fabricante: "Chevrolet",
+        precio: 8.50,
+        stock: 1,
+        art: { shortTitle: "CAMARO CONVERTIBLE CONCEPT", cardNum: "9/10", bodyColor: "#2563EB", stripeColor: "#F97316", wheelAccent: "#FBBF24", tag: "50TH ANNIVERSARY", silhouette: "roadster" }
+      },
+      {
+        id: "008",
+        modelo: "'70 Plymouth Road Runner",
+        linea: "Edición Especial",
+        serie: "Fast & Furious (3/8)",
+        fabricante: "Plymouth",
+        precio: 9.00,
+        stock: 1,
+        art: { shortTitle: "'70 PLYMOUTH ROAD RUNNER", cardNum: "3/8", bodyColor: "#94A3B8", stripeColor: "#F59E0B", wheelAccent: "#F59E0B", tag: "FAST & FURIOUS", silhouette: "muscle" }
+      },
+      {
+        id: "009",
+        modelo: "'96 Porsche Carrera Magnus Walker",
+        linea: "Mainline",
+        serie: "HW: The '90s (174/250)",
+        fabricante: "Porsche",
+        precio: 5.50,
+        stock: 1,
+        art: { shortTitle: "'96 PORSCHE CARRERA", cardNum: "174/250", bodyColor: "#F8FAFC", stripeColor: "#EF4444", wheelAccent: "#EF4444", tag: "URBAN OUTLAW", silhouette: "coupe" }
+      },
+      {
+        id: "014",
+        modelo: "BMW M3 Wagon Michelin",
+        linea: "Mainline",
+        serie: "Wagons (245/250)",
+        fabricante: "BMW",
+        precio: 5.00,
+        stock: 2,
+        art: { shortTitle: "BMW M3 WAGON MICHELIN", cardNum: "245/250", bodyColor: "#16A34A", stripeColor: "#FACC15", wheelAccent: "#FACC15", tag: "MICHELIN #24", silhouette: "wagon" }
+      },
+      {
+        id: "015",
+        modelo: "1956 Corvette Barbie The Movie",
+        linea: "Mainline",
+        serie: "HW Screen Time (185/250)",
+        fabricante: "Chevrolet",
+        precio: 6.00,
+        stock: 1,
+        art: { shortTitle: "1956 CORVETTE BARBIE", cardNum: "185/250", bodyColor: "#38BDF8", stripeColor: "#F472B6", wheelAccent: "#F472B6", tag: "BARBIE MOVIE", silhouette: "roadster" }
+      },
+      {
+        id: "021",
+        modelo: "Alfa Romeo 8C Competizione",
+        linea: "Edición Especial",
+        serie: "Forza Motorsport (5/5)",
+        fabricante: "Alfa Romeo",
+        precio: 8.50,
+        stock: 0,
+        art: { shortTitle: "ALFA ROMEO 8C FORZA", cardNum: "5/5", bodyColor: "#CBD5E1", stripeColor: "#DC2626", wheelAccent: "#DC2626", tag: "FORZA MOTORSPORT", silhouette: "coupe" }
+      },
+      {
+        id: "022",
+        modelo: "Aston Martin Vantage GTE Gulf",
+        linea: "Mainline",
+        serie: "HW Turbo (96/250)",
+        fabricante: "Aston Martin",
+        precio: 5.00,
+        stock: 1,
+        art: { shortTitle: "ASTON MARTIN VANTAGE GTE", cardNum: "96/250", bodyColor: "#F8FAFC", stripeColor: "#FF4D00", wheelAccent: "#38BDF8", tag: "GULF RACING #99", silhouette: "coupe" }
+      },
+      {
+        id: "032",
+        modelo: "Porsche 911 GT3",
+        linea: "Matchbox",
+        serie: "Matchbox Mainline (73/100)",
+        fabricante: "Porsche",
+        precio: 5.50,
+        stock: 1,
+        art: { shortTitle: "PORSCHE 911 GT3", cardNum: "73/100", bodyColor: "#F1F5F9", stripeColor: "#FF4D00", wheelAccent: "#FF4D00", tag: "GT3 TOURING", silhouette: "coupe" }
+      },
+      {
+        id: "036",
+        modelo: "Dino 206 GT",
+        linea: "Mainline",
+        serie: "Ferrari (150/250)",
+        fabricante: "Ferrari",
+        precio: 6.50,
+        stock: 1,
+        art: { shortTitle: "DINO 206 GT FERRARI", cardNum: "150/250", bodyColor: "#DC2626", stripeColor: "#FACC15", wheelAccent: "#FACC15", tag: "ROSSO CORSA", silhouette: "coupe" }
+      },
+      {
+        id: "039",
+        modelo: "Ford RS200 Gulf",
+        linea: "Mainline",
+        serie: "Peak Pursuit (247/250)",
+        fabricante: "Ford",
+        precio: 5.50,
+        stock: 2,
+        art: { shortTitle: "FORD RS200 GULF", cardNum: "247/250", bodyColor: "#38BDF8", stripeColor: "#FF4D00", wheelAccent: "#FF4D00", tag: "GULF #200", silhouette: "rally" }
+      }
+    ].map(item => ({
+      ...item,
+      img: createBlisterSvg({
+        id: item.id,
+        line: item.linea,
+        brand: item.fabricante,
+        series: item.serie.split("(")[0].trim(),
+        ...item.art
+      })
+    }));
+
+    // App State
+    let activeTab = "catalog"; // 'catalog' | 'favorites'
+    let selectedLinea = "Todos";
+    let selectedBrand = "Todos";
+    let sortOrder = "default";
+    let hideSold = false;
     let sharedAutoId = new URLSearchParams(window.location.search).get("auto");
-    let cart = {};
+    let favorites = new Set();
+    let cart = {}; // { [id]: { item, qty } }
+    let currentDetailItem = null;
 
-    function parsePriceNumber(rawPrice) {
-      if (!rawPrice) return 0;
-      const clean = rawPrice.toString().replace(/[^0-9.,]/g, "").replace(",", ".");
-      const num = parseFloat(clean);
-      return isNaN(num) ? 0 : num;
+    function formatPrice(val) {
+      return `$${Number(val).toFixed(2)}`;
     }
 
-    function formatPrice(num) {
-      return `$${num.toFixed(2)}`;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2100);
     }
 
-    function getSafeImageUrl(url) {
-      if (!url) return FALLBACK_IMG;
-      const trimmed = url.trim();
-      return trimmed.startsWith("https://res.cloudinary.com/") ? trimmed : FALLBACK_IMG;
+    function copyDirectLink(item) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("auto", item.id);
+      const linkStr = url.toString();
+
+      try {
+        const tmp = document.createElement("input");
+        tmp.value = linkStr;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        document.body.removeChild(tmp);
+        showToast(`Enlace copiado (#${item.id})`);
+      } catch (err) {
+        showToast(`Código directo: ?auto=${item.id}`);
+      }
     }
 
-    function getProductKey(item, index) {
-      return (item.id && item.id.trim()) ? item.id.trim() : `item-${index}`;
+    function toggleFavorite(id) {
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast("Eliminado de favoritos");
+      } else {
+        favorites.add(id);
+        showToast("Guardado en favoritos ♥");
+      }
+      updateBadges();
+      renderGrid();
+      if (currentDetailItem && currentDetailItem.id === id) {
+        syncDetailFavButton(currentDetailItem);
+      }
     }
 
-    function showToast(text) {
-      const toast = document.getElementById("toast");
-      toast.textContent = text;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-
-    function buildFilters(products) {
-      const container = document.getElementById("filterContainer");
-      const toggleLabel = container.querySelector(".toggle-sold");
-      const tipos = [...new Set(products.map(p => (p.Tipo || "").trim()).filter(Boolean))];
-
-      tipos.forEach(tipo => {
-        const btn = document.createElement("button");
-        btn.className = "filter-btn";
-        btn.textContent = tipo;
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedTipo = tipo;
-          renderProducts();
-        });
-        container.insertBefore(btn, toggleLabel);
-      });
-
-      container.querySelector('[data-tipo="Todos"]').addEventListener("click", (e) => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        e.target.classList.add("active");
-        selectedTipo = "Todos";
-        renderProducts();
-      });
-    }
-
-    function addToCart(product) {
-      const maxStock = Math.max(1, parseInt(product.Stock, 10) || 1);
-      const existing = cart[product._key];
+    function addToCart(item) {
+      if (item.stock <= 0) return;
+      const existing = cart[item.id];
       if (existing) {
-        if (existing.qty < maxStock) {
+        if (existing.qty < item.stock) {
           existing.qty += 1;
-          showToast(`Sumado: ${product.modelo.trim()}`);
+          showToast(`Sumado: ${item.modelo} (${existing.qty}/${item.stock})`);
         } else {
-          showToast(`Stock máximo alcanzado (${maxStock})`);
+          showToast(`Stock máximo disponible (${item.stock})`);
           return;
         }
       } else {
-        cart[product._key] = { product, qty: 1 };
-        showToast("Agregado al pedido");
+        cart[item.id] = { item, qty: 1 };
+        showToast(`Agregado a Tu Lote (#${item.id})`);
       }
-      updateCartUI();
-      renderProducts();
+      updateBadges();
+      renderGrid();
     }
 
-    function changeCartQty(key, delta) {
-      const entry = cart[key];
+    function changeCartQty(id, delta) {
+      const entry = cart[id];
       if (!entry) return;
-      const maxStock = Math.max(1, parseInt(entry.product.Stock, 10) || 1);
-      const nextQty = entry.qty + delta;
-      if (nextQty <= 0) {
-        delete cart[key];
-      } else if (nextQty <= maxStock) {
-        entry.qty = nextQty;
+      const next = entry.qty + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else if (next <= entry.item.stock) {
+        entry.qty = next;
       } else {
-        showToast(`Solo hay ${maxStock} en stock`);
+        showToast(`Máximo ${entry.item.stock} unidad(es) en stock`);
       }
-      updateCartUI();
+      updateBadges();
       renderCartModal();
-      renderProducts();
+      renderGrid();
     }
 
-    function updateCartUI() {
-      const entries = Object.values(cart);
-      const totalItems = entries.reduce((acc, e) => acc + e.qty, 0);
-      const totalMoney = entries.reduce((acc, e) => acc + (e.qty * e.product._priceNum), 0);
+    function updateBadges() {
+      // Live available stock
+      const availableTotal = INVENTORY.filter(i => i.stock > 0).length;
+      document.getElementById("liveStockCount").textContent = `${availableTotal} disponibles`;
 
-      const bar = document.getElementById("cartBar");
-      if (totalItems > 0) {
-        bar.classList.add("visible");
-        document.getElementById("cartBarCount").textContent = `${totalItems} ${totalItems === 1 ? "auto" : "autos"} en tu pedido`;
-        document.getElementById("cartBarTotal").textContent = `Total: ${formatPrice(totalMoney)}`;
+      // Favorites badge
+      const favBadge = document.getElementById("favCountBadge");
+      if (favorites.size > 0) {
+        favBadge.textContent = String(favorites.size);
+        favBadge.classList.remove("hidden");
       } else {
-        bar.classList.remove("visible");
-        document.getElementById("cartModal").classList.remove("open");
+        favBadge.classList.add("hidden");
+      }
+
+      // Dock Cart button
+      const totalCartUnits = Object.values(cart).reduce((acc, e) => acc + e.qty, 0);
+      document.getElementById("dockCartLabel").textContent = `Tu Lote (${totalCartUnits})`;
+
+      // Filter indicator dot
+      const hasCustomFilters = selectedLinea !== "Todos" || selectedBrand !== "Todos" || sortOrder !== "default" || hideSold;
+      const dot = document.getElementById("filterActiveDot");
+      if (hasCustomFilters) {
+        dot.classList.remove("hidden");
+      } else {
+        dot.classList.add("hidden");
       }
     }
 
-    function renderCartModal() {
-      const list = document.getElementById("cartItemsList");
-      list.replaceChildren();
-      const entries = Object.values(cart);
-      let totalMoney = 0;
-
-      entries.forEach(({ product, qty }) => {
-        const subtotal = qty * product._priceNum;
-        totalMoney += subtotal;
-
-        const row = document.createElement("div");
-        row.className = "cart-item";
-
-        const info = document.createElement("div");
-        info.className = "cart-item-info";
-
-        const name = document.createElement("div");
-        name.className = "cart-item-name";
-        name.textContent = product.modelo.trim();
-
-        const price = document.createElement("div");
-        price.className = "cart-item-price";
-        price.textContent = `${formatPrice(product._priceNum)} c/u • Subtotal: ${formatPrice(subtotal)}`;
-
-        info.append(name, price);
-
-        const controls = document.createElement("div");
-        controls.className = "qty-controls";
-
-        const btnMinus = document.createElement("button");
-        btnMinus.type = "button";
-        btnMinus.className = "qty-btn";
-        btnMinus.textContent = "-";
-        btnMinus.addEventListener("click", () => changeCartQty(product._key, -1));
-
-        const val = document.createElement("span");
-        val.className = "qty-val";
-        val.textContent = String(qty);
-
-        const btnPlus = document.createElement("button");
-        btnPlus.type = "button";
-        btnPlus.className = "qty-btn";
-        btnPlus.textContent = "+";
-        btnPlus.addEventListener("click", () => changeCartQty(product._key, 1));
-
-        controls.append(btnMinus, val, btnPlus);
-        row.append(info, controls);
-        list.appendChild(row);
+    function syncFilterUI() {
+      // Quick category pills
+      document.querySelectorAll(".quick-linea-btn").forEach(btn => {
+        const active = btn.dataset.linea === selectedLinea;
+        btn.className = active
+          ? "quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#18181B] text-white shadow-sm shrink-0 transition"
+          : "quick-linea-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 border border-gray-200/70 hover:text-[#18181B] shrink-0 transition";
       });
 
-      document.getElementById("modalTotalValue").textContent = formatPrice(totalMoney);
+      // Drawer linea pills
+      document.querySelectorAll(".drawer-linea-btn").forEach(btn => {
+        const active = btn.dataset.linea === selectedLinea;
+        btn.className = active
+          ? "drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-bold bg-[#18181B] text-white"
+          : "drawer-linea-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700";
+      });
+
+      // Drawer brand pills
+      document.querySelectorAll(".drawer-brand-btn").forEach(btn => {
+        const active = btn.dataset.brand === selectedBrand;
+        btn.className = active
+          ? "drawer-brand-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#18181B] text-white"
+          : "drawer-brand-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700";
+      });
+
+      // Drawer sort options
+      document.querySelectorAll(".sort-opt-btn").forEach(btn => {
+        const active = btn.dataset.sort === sortOrder;
+        btn.className = active
+          ? "sort-opt-btn flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold bg-[#18181B] text-white"
+          : "sort-opt-btn flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-semibold bg-[#F4F5F7] text-gray-700";
+        btn.lastElementChild.className = active ? "opacity-100" : "opacity-0";
+      });
+
+      document.getElementById("hideSoldToggle").checked = hideSold;
     }
 
-    function openLightbox(item) {
-      document.getElementById("lightboxImg").src = getSafeImageUrl(item.foto);
-      document.getElementById("lightboxTitle").textContent = item.modelo.trim();
-      document.getElementById("lightboxMeta").textContent = `${(item.fabricante || "Hot Wheels").trim()} • ${(item.Tipo || "").trim()} • Cód #${item._key}`;
-      document.getElementById("lightboxPrice").textContent = formatPrice(item._priceNum);
-      document.getElementById("lightboxModal").classList.add("open");
+    function initBrandDrawerButtons() {
+      const container = document.getElementById("drawerBrandGroup");
+      const brands = ["Todos", "Porsche", "Dodge", "Mazda", "Ford", "Chevrolet", "Ferrari", "Aston Martin", "BMW", "Plymouth", "Alfa Romeo"];
+      container.replaceChildren();
+
+      brands.forEach(brand => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.brand = brand;
+        btn.textContent = brand;
+        btn.className = brand === selectedBrand
+          ? "drawer-brand-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[#18181B] text-white"
+          : "drawer-brand-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F5F7] text-gray-700";
+        btn.addEventListener("click", () => {
+          selectedBrand = brand;
+          syncFilterUI();
+        });
+        container.appendChild(btn);
+      });
     }
 
-    function copyShareLink(key) {
-      const url = new URL(window.location.href);
-      url.searchParams.set("auto", key);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url.toString())
-          .then(() => showToast("Enlace del auto copiado"))
-          .catch(() => showToast("No se pudo copiar el enlace"));
-      } else {
-        showToast(url.toString());
-      }
-    }
-
-    function renderProducts() {
+    function renderGrid() {
       const grid = document.getElementById("productGrid");
-      const statusMsg = document.getElementById("statusMsg");
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const hideSold = document.getElementById("hideSoldCheckbox").checked;
-      const sortOrder = document.getElementById("sortSelect").value;
+      const emptyState = document.getElementById("emptyState");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      // Clear search button visibility
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      if (query.length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+      }
+
+      // Shared auto banner
       const sharedBanner = document.getElementById("sharedBanner");
+      if (sharedAutoId) {
+        sharedBanner.classList.remove("hidden");
+        document.getElementById("sharedBannerText").textContent = `Pieza compartida (#${sharedAutoId})`;
+      } else {
+        sharedBanner.classList.add("hidden");
+      }
 
-      sharedBanner.style.display = sharedAutoId ? "block" : "none";
+      // Favorites header banner
+      const favBanner = document.getElementById("favoritesHeaderBanner");
+      if (activeTab === "favorites" && !sharedAutoId) {
+        favBanner.classList.remove("hidden");
+      } else {
+        favBanner.classList.add("hidden");
+      }
 
-      let filtered = allProducts.filter(item => {
+      let items = INVENTORY.filter(item => {
         if (sharedAutoId) {
-          return item._key.toLowerCase() === sharedAutoId.toLowerCase();
+          return item.id.toLowerCase() === sharedAutoId.toLowerCase();
         }
-
-        const isSold = (item.Estado || "").toLowerCase().includes("agotado") ||
-                       (item.Estado || "").toLowerCase().includes("vendido") ||
-                       parseInt(item.Stock, 10) <= 0;
-
-        if (hideSold && isSold) return false;
-        if (selectedTipo !== "Todos" && (item.Tipo || "").trim() !== selectedTipo) return false;
-
+        if (activeTab === "favorites" && !favorites.has(item.id)) {
+          return false;
+        }
+        if (hideSold && item.stock <= 0) {
+          return false;
+        }
+        if (selectedLinea !== "Todos" && item.linea !== selectedLinea) {
+          return false;
+        }
+        if (selectedBrand !== "Todos" && item.fabricante !== selectedBrand) {
+          return false;
+        }
         if (query) {
-          const haystack = `${item.modelo} ${item.fabricante} ${item.Tipo} ${item.id}`.toLowerCase();
-          return haystack.includes(query);
+          const hay = `${item.modelo} ${item.fabricante} ${item.serie} ${item.linea} ${item.id}`.toLowerCase();
+          return hay.includes(query);
         }
         return true;
       });
 
       if (sortOrder === "asc") {
-        filtered = [...filtered].sort((a, b) => a._priceNum - b._priceNum);
+        items = [...items].sort((a, b) => a.precio - b.precio);
       } else if (sortOrder === "desc") {
-        filtered = [...filtered].sort((a, b) => b._priceNum - a._priceNum);
+        items = [...items].sort((a, b) => b.precio - a.precio);
       }
 
       grid.replaceChildren();
 
-      if (filtered.length === 0) {
-        statusMsg.style.display = "block";
-        statusMsg.textContent = "No se encontraron modelos con ese filtro.";
+      if (items.length === 0) {
+        emptyState.classList.remove("hidden");
+        if (activeTab === "favorites") {
+          document.getElementById("emptyStateTitle").textContent = "Aún no tienes favoritos guardados";
+          document.getElementById("emptyStateSub").textContent = "Toca el corazón en cualquier auto para guardarlo aquí.";
+        } else {
+          document.getElementById("emptyStateTitle").textContent = "Sin resultados en el garaje";
+          document.getElementById("emptyStateSub").textContent = "Prueba cambiando los filtros o limpiando el buscador.";
+        }
         return;
       }
 
-      statusMsg.style.display = "none";
+      emptyState.classList.add("hidden");
 
-      filtered.forEach(item => {
-        const isSold = (item.Estado || "").toLowerCase().includes("agotado") ||
-                       (item.Estado || "").toLowerCase().includes("vendido") ||
-                       parseInt(item.Stock, 10) <= 0;
-
-        const priceFormatted = formatPrice(item._priceNum);
-        const inCartQty = cart[item._key] ? cart[item._key].qty : 0;
+      items.forEach(item => {
+        const isSold = item.stock <= 0;
+        const isFav = favorites.has(item.id);
+        const inCartQty = cart[item.id] ? cart[item.id].qty : 0;
 
         const card = document.createElement("article");
-        card.className = `card ${isSold ? "sold-card" : ""} ${sharedAutoId ? "highlighted" : ""}`;
-
-        const imgWrap = document.createElement("div");
-        imgWrap.className = "img-wrap";
-        imgWrap.title = "Toca para ampliar foto";
-        imgWrap.addEventListener("click", (e) => {
-          if (e.target.closest(".btn-share")) return;
-          openLightbox(item);
+        card.className = `soft-card p-2.5 flex flex-col cursor-pointer select-none ${isSold ? "opacity-75" : ""}`;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          openDetailModal(item);
         });
 
-        if (item.Tipo) {
-          const badgeTipo = document.createElement("span");
-          badgeTipo.className = "badge-tipo";
-          badgeTipo.textContent = item.Tipo.trim();
-          imgWrap.appendChild(badgeTipo);
-        }
+        // 1. Top Rounded Media Container (#ECEEF2, aspect 4:5)
+        const mediaWrap = document.createElement("div");
+        mediaWrap.className = "relative w-full aspect-[4/5] bg-[#ECEEF2] rounded-[16px] overflow-hidden flex items-center justify-center";
 
+        // Floating Status / Category Pill top-left
+        const pill = document.createElement("span");
+        pill.className = "absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs ";
         if (isSold) {
-          const badgeSold = document.createElement("span");
-          badgeSold.className = "badge-estado";
-          badgeSold.textContent = "Agotado";
-          imgWrap.appendChild(badgeSold);
+          pill.className += "bg-red-500 text-white";
+          pill.textContent = "Agotado";
+        } else if (item.stock === 1) {
+          pill.className += "bg-[#FF4D00] text-white";
+          pill.textContent = "Última unidad";
+        } else {
+          pill.className += "bg-white/95 text-[#18181B]";
+          pill.textContent = item.linea;
         }
+        mediaWrap.appendChild(pill);
 
-        const shareBtn = document.createElement("button");
-        shareBtn.type = "button";
-        shareBtn.className = "btn-share";
-        shareBtn.textContent = "🔗 Link";
-        shareBtn.title = "Copiar enlace directo de este auto";
-        shareBtn.addEventListener("click", () => copyShareLink(item._key));
-        imgWrap.appendChild(shareBtn);
+        // Circular Favorite Heart Button top-right
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.ariaLabel = "Guardar en favoritos";
+        favBtn.className = `absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-xs transition active:scale-90 ${
+          isFav ? "text-[#FF4D00]" : "text-gray-400 hover:text-gray-700"
+        }`;
+        favBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+        favBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(item.id);
+        });
+        mediaWrap.appendChild(favBtn);
 
         const img = document.createElement("img");
-        img.src = getSafeImageUrl(item.foto);
-        img.alt = item.modelo || "Hot Wheels";
+        img.src = item.img;
+        img.alt = item.modelo;
         img.loading = "lazy";
-        imgWrap.appendChild(img);
+        img.className = "w-full h-full object-cover";
+        mediaWrap.appendChild(img);
 
-        const body = document.createElement("div");
-        body.className = "card-body";
+        // 2. Card Content below image
+        const infoWrap = document.createElement("div");
+        infoWrap.className = "pt-2.5 px-0.5 flex flex-col flex-1";
 
-        const fab = document.createElement("div");
-        fab.className = "fabricante";
-        fab.textContent = (item.fabricante || "Hot Wheels").trim();
+        // Title left + Bold Price right
+        const titlePriceRow = document.createElement("div");
+        titlePriceRow.className = "flex items-start justify-between gap-1.5";
 
-        const title = document.createElement("h2");
-        title.className = "modelo";
-        title.textContent = item.modelo.trim();
+        const titleEl = document.createElement("h2");
+        titleEl.className = "text-xs sm:text-sm font-extrabold text-[#18181B] leading-tight line-clamp-2";
+        titleEl.textContent = item.modelo;
 
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = `Cód: #${item._key} • Stock: ${isSold ? "0" : (item.Stock || "1").trim()}`;
+        const priceEl = document.createElement("span");
+        priceEl.className = "text-xs sm:text-sm font-extrabold text-[#18181B] shrink-0";
+        priceEl.textContent = formatPrice(item.precio);
 
-        const footer = document.createElement("div");
-        footer.className = "card-footer";
+        titlePriceRow.append(titleEl, priceEl);
 
-        const priceRow = document.createElement("div");
-        priceRow.className = "price-row";
+        // Muted subtitle: Manufacturer • Subseries
+        const subEl = document.createElement("p");
+        subEl.className = "text-[11px] text-gray-500 font-medium mt-1 truncate";
+        subEl.textContent = `${item.fabricante} • ${item.serie.split("(")[0].trim()}`;
 
-        const price = document.createElement("span");
-        price.className = "precio";
-        price.textContent = priceFormatted;
-        priceRow.appendChild(price);
-
-        if (inCartQty > 0) {
-          const tag = document.createElement("span");
-          tag.className = "in-cart-tag";
-          tag.textContent = `En carrito: ${inCartQty}`;
-          priceRow.appendChild(tag);
-        }
-
-        footer.appendChild(priceRow);
+        // 3. Compact "+ Agregar" Pill Button at bottom
+        const btnWrap = document.createElement("div");
+        btnWrap.className = "mt-auto pt-2.5";
 
         if (isSold) {
-          const btnDisabled = document.createElement("span");
-          btnDisabled.className = "btn-disabled";
-          btnDisabled.textContent = "Agotado";
-          footer.appendChild(btnDisabled);
+          const soldBtn = document.createElement("button");
+          soldBtn.type = "button";
+          soldBtn.disabled = true;
+          soldBtn.className = "w-full py-2 rounded-full bg-[#F4F5F7] text-gray-400 text-[11px] font-bold cursor-not-allowed";
+          soldBtn.textContent = "Agotado";
+          btnWrap.appendChild(soldBtn);
         } else {
-          const actionRow = document.createElement("div");
-          actionRow.className = "action-row";
-
           const addBtn = document.createElement("button");
           addBtn.type = "button";
-          addBtn.className = `btn-add ${inCartQty > 0 ? "added" : ""}`;
-          addBtn.textContent = inCartQty > 0 ? "+ Agregar otro" : "+ Agregar";
-          addBtn.addEventListener("click", () => addToCart(item));
-
-          const singleMsg = encodeURIComponent(
-            `Hola Ruta 593 Garage, me interesa este modelo:\n• Modelo: ${item.modelo.trim()} (#${item._key})\n• Serie: ${(item.Tipo || "").trim()}\n• Precio: ${priceFormatted}`
-          );
-          const waLink = document.createElement("a");
-          waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${singleMsg}`;
-          waLink.target = "_blank";
-          waLink.rel = "noopener noreferrer";
-          waLink.className = "btn-wa-direct";
-          waLink.textContent = "WA";
-          waLink.title = "Pedir solo este auto por WhatsApp";
-
-          actionRow.append(addBtn, waLink);
-          footer.appendChild(actionRow);
+          addBtn.className = inCartQty > 0
+            ? "w-full py-2 rounded-full bg-[#FF4D00] hover:bg-[#e64500] text-white text-[11px] font-bold shadow-xs transition active:scale-95 cursor-pointer"
+            : "w-full py-2 rounded-full bg-[#18181B] hover:bg-black text-white text-[11px] font-bold shadow-xs transition active:scale-95 cursor-pointer";
+          addBtn.textContent = inCartQty > 0 ? `En tu lote (${inCartQty}) • +1` : "+ Agregar";
+          addBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            addToCart(item);
+          });
+          btnWrap.appendChild(addBtn);
         }
 
-        body.append(fab, title, meta, footer);
-        card.append(imgWrap, body);
+        infoWrap.append(titlePriceRow, subEl, btnWrap);
+        card.append(mediaWrap, infoWrap);
         grid.appendChild(card);
       });
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    document.getElementById("sortSelect").addEventListener("change", renderProducts);
-    document.getElementById("hideSoldCheckbox").addEventListener("change", renderProducts);
+    // Bento Car Details Modal
+    function syncDetailFavButton(item) {
+      const isFav = favorites.has(item.id);
+      const btn = document.getElementById("detailFavBtn");
+      const icon = document.getElementById("detailFavIcon");
+      if (isFav) {
+        btn.classList.add("text-[#FF4D00]");
+        btn.classList.remove("text-gray-500");
+        icon.setAttribute("fill", "currentColor");
+      } else {
+        btn.classList.remove("text-[#FF4D00]");
+        btn.classList.add("text-gray-500");
+        icon.setAttribute("fill", "none");
+      }
+    }
 
+    function openDetailModal(item) {
+      currentDetailItem = item;
+      const isSold = item.stock <= 0;
+
+      document.getElementById("detailImg").src = item.img;
+      document.getElementById("detailImg").alt = item.modelo;
+      document.getElementById("detailTitle").textContent = item.modelo;
+      document.getElementById("detailPrice").textContent = formatPrice(item.precio);
+
+      const badge = document.getElementById("detailBadge");
+      if (isSold) {
+        badge.textContent = "Agotado";
+        badge.className = "absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500 text-white shadow-sm";
+      } else {
+        badge.textContent = item.linea;
+        badge.className = "absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-[#18181B] shadow-sm";
+      }
+
+      document.getElementById("specFabricante").textContent = item.fabricante;
+      document.getElementById("specSerie").textContent = item.serie;
+      document.getElementById("specStock").textContent = isSold
+        ? "0 en stock • Vendido"
+        : `${item.stock} en stock • Blíster impecable`;
+      document.getElementById("specCodigo").textContent = `#${item.id}`;
+
+      syncDetailFavButton(item);
+
+      const waMsg = encodeURIComponent(
+        `Hola Ruta 593 Garage, me interesa esta pieza:\n• ${item.modelo} (#${item.id})\n• Línea: ${item.linea}\n• Precio: ${formatPrice(item.precio)}`
+      );
+      document.getElementById("detailWaDirectBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+
+      const addBtn = document.getElementById("detailAddCartBtn");
+      if (isSold) {
+        addBtn.disabled = true;
+        addBtn.textContent = "Pieza agotada";
+        addBtn.className = "flex-1 h-12 rounded-full bg-gray-200 text-gray-400 font-bold text-sm flex items-center justify-center cursor-not-allowed";
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = `Agregar al lote • ${formatPrice(item.precio)}`;
+        addBtn.className = "flex-1 h-12 rounded-full bg-[#18181B] hover:bg-black text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer";
+      }
+
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentDetailItem = null;
+    }
+
+    // Cart Modal Rendering
+    function renderCartModal() {
+      const container = document.getElementById("cartItemsContainer");
+      const footer = document.getElementById("cartFooterSection");
+      const entries = Object.values(cart);
+
+      container.replaceChildren();
+
+      if (entries.length === 0) {
+        footer.classList.add("hidden");
+        const empty = document.createElement("div");
+        empty.className = "py-10 text-center";
+        empty.innerHTML = `
+          <div class="w-12 h-12 rounded-full bg-[#F4F5F7] mx-auto flex items-center justify-center text-gray-400 mb-3">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-[#18181B]">Tu lote está vacío</p>
+          <p class="text-xs text-gray-500 mt-1">Agrega modelos del catálogo para armar tu pedido.</p>
+        `;
+        container.appendChild(empty);
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      let total = 0;
+
+      entries.forEach(({ item, qty }) => {
+        const sub = item.precio * qty;
+        total += sub;
+
+        const row = document.createElement("div");
+        row.className = "bg-[#F4F5F7] rounded-2xl p-2.5 flex items-center gap-3";
+
+        const thumb = document.createElement("img");
+        thumb.src = item.img;
+        thumb.alt = item.modelo;
+        thumb.className = "w-12 h-14 object-cover rounded-xl bg-[#ECEEF2] shrink-0";
+
+        const info = document.createElement("div");
+        info.className = "flex-1 min-w-0";
+
+        const name = document.createElement("h4");
+        name.className = "text-xs font-extrabold text-[#18181B] truncate";
+        name.textContent = item.modelo;
+
+        const meta = document.createElement("p");
+        meta.className = "text-[11px] text-gray-500 font-medium mt-0.5";
+        meta.textContent = `#${item.id} • ${formatPrice(item.precio)} c/u`;
+
+        const subTag = document.createElement("p");
+        subTag.className = "text-xs font-extrabold text-[#18181B] mt-0.5";
+        subTag.textContent = formatPrice(sub);
+
+        info.append(name, meta, subTag);
+
+        const stepper = document.createElement("div");
+        stepper.className = "flex items-center gap-1.5 bg-white rounded-full p-1 shadow-xs";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "w-6 h-6 rounded-full bg-[#F4F5F7] hover:bg-gray-200 text-[#18181B] font-extrabold text-xs flex items-center justify-center";
+        minusBtn.textContent = "−";
+        minusBtn.addEventListener("click", () => changeCartQty(item.id, -1));
+
+        const qtySpan = document.createElement("span");
+        qtySpan.className = "text-xs font-extrabold min-w-[16px] text-center text-[#18181B]";
+        qtySpan.textContent = String(qty);
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "w-6 h-6 rounded-full bg-[#18181B] text-white font-extrabold text-xs flex items-center justify-center";
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", () => changeCartQty(item.id, 1));
+
+        stepper.append(minusBtn, qtySpan, plusBtn);
+        row.append(thumb, info, stepper);
+        container.appendChild(row);
+      });
+
+      document.getElementById("cartModalTotal").textContent = formatPrice(total);
+    }
+
+    // Event Wiring
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderGrid();
+    });
+
+    // Quick category pills
+    document.querySelectorAll(".quick-linea-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedLinea = btn.dataset.linea;
+        syncFilterUI();
+        updateBadges();
+        renderGrid();
+      });
+    });
+
+    // Filter Modal open/close
+    document.getElementById("openFilterBtn").addEventListener("click", () => {
+      syncFilterUI();
+      const modal = document.getElementById("filterModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    });
+
+    function closeFilterModal() {
+      const modal = document.getElementById("filterModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeFilterBtn").addEventListener("click", closeFilterModal);
+    document.getElementById("filterModal").addEventListener("click", (e) => {
+      if (e.target.id === "filterModal") closeFilterModal();
+    });
+
+    document.querySelectorAll(".sort-opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        sortOrder = btn.dataset.sort;
+        syncFilterUI();
+      });
+    });
+
+    document.querySelectorAll(".drawer-linea-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedLinea = btn.dataset.linea;
+        syncFilterUI();
+      });
+    });
+
+    document.getElementById("hideSoldToggle").addEventListener("change", (e) => {
+      hideSold = e.target.checked;
+    });
+
+    function resetAllFilters() {
+      selectedLinea = "Todos";
+      selectedBrand = "Todos";
+      sortOrder = "default";
+      hideSold = false;
+      document.getElementById("searchInput").value = "";
+      syncFilterUI();
+      updateBadges();
+      renderGrid();
+    }
+
+    document.getElementById("resetAllFiltersBtn").addEventListener("click", resetAllFilters);
+    document.getElementById("resetFiltersEmptyBtn").addEventListener("click", () => {
+      activeTab = "catalog";
+      syncNavTabs();
+      resetAllFilters();
+    });
+
+    document.getElementById("applyFiltersBtn").addEventListener("click", () => {
+      updateBadges();
+      renderGrid();
+      closeFilterModal();
+    });
+
+    // Shared Banner Clear
     document.getElementById("clearSharedBtn").addEventListener("click", () => {
       sharedAutoId = null;
       const url = new URL(window.location.href);
       url.searchParams.delete("auto");
       window.history.replaceState({}, "", url.toString());
-      renderProducts();
+      renderGrid();
     });
 
-    document.getElementById("cartBar").addEventListener("click", () => {
+    // Detail Modal Actions
+    document.getElementById("closeDetailBtn").addEventListener("click", closeDetailModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+
+    document.getElementById("detailShareTopBtn").addEventListener("click", () => {
+      if (currentDetailItem) copyDirectLink(currentDetailItem);
+    });
+    document.getElementById("detailCopyLinkBtn").addEventListener("click", () => {
+      if (currentDetailItem) copyDirectLink(currentDetailItem);
+    });
+    document.getElementById("detailFavBtn").addEventListener("click", () => {
+      if (currentDetailItem) toggleFavorite(currentDetailItem.id);
+    });
+    document.getElementById("detailAddCartBtn").addEventListener("click", () => {
+      if (currentDetailItem && currentDetailItem.stock > 0) {
+        addToCart(currentDetailItem);
+        closeDetailModal();
+      }
+    });
+
+    // Bottom Pill Dock Navigation
+    function syncNavTabs() {
+      const catBtn = document.getElementById("navCatalogBtn");
+      const favBtn = document.getElementById("navFavBtn");
+      if (activeTab === "catalog") {
+        catBtn.className = "flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-[#18181B] font-bold transition";
+        favBtn.className = "relative flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-gray-500 hover:text-[#18181B] font-semibold transition";
+      } else {
+        favBtn.className = "relative flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-[#FF4D00] font-bold transition";
+        catBtn.className = "flex-1 flex flex-col items-center justify-center py-1.5 rounded-full text-gray-500 hover:text-[#18181B] font-semibold transition";
+      }
+    }
+
+    document.getElementById("navCatalogBtn").addEventListener("click", () => {
+      activeTab = "catalog";
+      syncNavTabs();
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("navFavBtn").addEventListener("click", () => {
+      activeTab = "favorites";
+      syncNavTabs();
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("backToAllFromFavBtn").addEventListener("click", () => {
+      activeTab = "catalog";
+      syncNavTabs();
+      renderGrid();
+    });
+
+    // Cart Modal Open/Close & Checkout
+    document.getElementById("navCartBtn").addEventListener("click", () => {
       renderCartModal();
-      document.getElementById("cartModal").classList.add("open");
+      const modal = document.getElementById("cartModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     });
 
-    document.getElementById("closeCartModal").addEventListener("click", () => {
-      document.getElementById("cartModal").classList.remove("open");
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      const modal = document.getElementById("cartModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") {
+        e.target.classList.add("hidden");
+        e.target.classList.remove("flex");
+      }
     });
 
-    document.getElementById("emptyCartBtn").addEventListener("click", () => {
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
       cart = {};
-      updateCartUI();
-      renderProducts();
+      updateBadges();
+      renderCartModal();
+      renderGrid();
+      showToast("Lote vaciado");
     });
 
-    document.getElementById("sendCartWaBtn").addEventListener("click", () => {
+    document.getElementById("whatsappCheckoutBtn").addEventListener("click", () => {
       const entries = Object.values(cart);
       if (entries.length === 0) return;
 
       let total = 0;
-      const lines = entries.map(({ product, qty }) => {
-        const sub = qty * product._priceNum;
+      const lines = entries.map(({ item, qty }) => {
+        const sub = item.precio * qty;
         total += sub;
-        return `• ${qty}x ${product.modelo.trim()} (#${product._key}) - ${formatPrice(sub)}`;
+        return `• ${qty}x ${item.modelo} (#${item.id}) - ${formatPrice(sub)}`;
       });
 
-      const fullText = `Hola Ruta 593 Garage, quiero pedir estos modelos del catálogo:\n\n${lines.join("\n")}\n\n*Total: ${formatPrice(total)}*`;
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullText)}`;
+      const message = `Hola Ruta 593 Garage, quiero reservar este lote:\n\n${lines.join("\n")}\n\n*Total: ${formatPrice(total)}*\nQuito / Envío Servientrega`;
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
 
-    document.getElementById("closeLightbox").addEventListener("click", () => {
-      document.getElementById("lightboxModal").classList.remove("open");
+    // Info Modal Open/Close
+    document.getElementById("navInfoBtn").addEventListener("click", () => {
+      const modal = document.getElementById("infoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     });
 
-    document.getElementById("lightboxModal").addEventListener("click", (e) => {
-      if (e.target.id === "lightboxModal") {
-        document.getElementById("lightboxModal").classList.remove("open");
+    document.getElementById("closeInfoBtn").addEventListener("click", () => {
+      const modal = document.getElementById("infoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+    document.getElementById("infoModal").addEventListener("click", (e) => {
+      if (e.target.id === "infoModal") {
+        e.target.classList.add("hidden");
+        e.target.classList.remove("flex");
       }
     });
 
-    document.getElementById("cartModal").addEventListener("click", (e) => {
-      if (e.target.id === "cartModal") {
-        document.getElementById("cartModal").classList.remove("open");
-      }
-    });
-
-    async function loadCatalog() {
-      try {
-        const response = await fetch(API_ENDPOINT);
-        if (!response.ok) throw new Error("Error HTTP");
-        const data = await response.json();
-
-        allProducts = (data.items || []).map((row, idx) => ({
-          ...row,
-          _key: getProductKey(row, idx),
-          _priceNum: parsePriceNumber(row.Precio)
-        }));
-
-        buildFilters(allProducts);
-        renderProducts();
-      } catch (err) {
-        document.getElementById("statusMsg").textContent = "Error al cargar el inventario.";
-      }
-    }
-
-    loadCatalog();
+    // Initialize App
+    initBrandDrawerButtons();
+    updateBadges();
+    renderGrid();
   </script>
 </body>
 </html>
