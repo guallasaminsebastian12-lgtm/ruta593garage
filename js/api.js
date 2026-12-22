@@ -1,5 +1,26 @@
 import { API, titleCase, photoUrl } from './config.js';
 
+export function parsePrice(raw) {
+  const s = String(raw ?? '').replace(/[^0-9.,]/g, '');
+  if (!s) return 0;
+  const lastComma = s.lastIndexOf(',');
+  const lastDot = s.lastIndexOf('.');
+  let norm = s;
+  if (lastComma > -1 && lastDot > -1) {
+    norm = lastDot > lastComma
+      ? s.replace(/,/g, '')
+      : s.replace(/\./g, '').replace(',', '.');
+  } else if (lastComma > -1) {
+    const parts = s.split(',');
+    norm = parts.length > 2 || /^[1-9]\d{0,2},\d{3}$/.test(s)
+      ? s.replace(/,/g, '')
+      : s.replace(',', '.');
+  } else if (s.indexOf('.') !== lastDot) {
+    norm = s.replace(/\./g, '');
+  }
+  return parseFloat(norm) || 0;
+}
+
 export function normalize(r, i) {
   const g = ks => {
     for (const k of ks) {
@@ -10,7 +31,7 @@ export function normalize(r, i) {
 
   const fullModel = g(['modelo', 'Modelo', 'MODELO']) || 'Modelo sin nombre';
   const tipo = g(['Tipo', 'tipo', 'TIPO']) || 'Otros';
-  const price = parseFloat(g(['Precio', 'precio', 'PRECIO']).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0;
+  const price = parsePrice(g(['Precio', 'precio', 'PRECIO']));
   const stock = parseInt(g(['Stock', 'stock', 'STOCK']), 10);
   const estado = g(['Estado', 'estado', 'ESTADO']).toUpperCase();
   const isSold = estado.includes('AGOTADO') || estado.includes('VENDIDO') || (!isNaN(stock) && stock <= 0);

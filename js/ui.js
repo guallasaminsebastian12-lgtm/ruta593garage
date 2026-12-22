@@ -43,8 +43,9 @@ function cardHTML(p) {
   const fav = state.favs.includes(p.id);
   const ce = state.cart.find(c => c.id === p.id);
   const id = esc(p.id);
+  const isShared = state.st.shared && state.st.shared.toLowerCase() === p.id.toLowerCase();
 
-  return `<article class="card${p.isSold ? ' sold' : ''}${state.st.shared === p.id ? ' hl' : ''}">
+  return `<article class="card${p.isSold ? ' sold' : ''}${isShared ? ' hl' : ''}">
   <div class="media" data-act="open" data-id="${id}">
     <img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">
     <button type="button" class="fav${fav ? ' on' : ''}" data-act="fav" data-id="${id}" aria-label="Guardar">${HEART(fav)}</button>

@@ -2,9 +2,33 @@
 const g = (r, ks) => { for (const k of ks) { if (r[k] != null && String(r[k]).trim() !== "") return String(r[k]).trim(); } return ""; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+function parsePrice(raw) {
+  const s = String(raw ?? "").replace(/[^0-9.,]/g, "");
+  if (!s) return 0;
+  const lastComma = s.lastIndexOf(",");
+  const lastDot = s.lastIndexOf(".");
+  let norm = s;
+  if (lastComma > -1 && lastDot > -1) {
+    norm = lastDot > lastComma
+      ? s.replace(/,/g, "")
+      : s.replace(/\./g, "").replace(",", ".");
+  } else if (lastComma > -1) {
+    const parts = s.split(",");
+    norm = parts.length > 2 || /^[1-9]\d{0,2},\d{3}$/.test(s)
+      ? s.replace(/,/g, "")
+      : s.replace(",", ".");
+  } else if (s.indexOf(".") !== lastDot) {
+    norm = s.replace(/\./g, "");
+  }
+  return parseFloat(norm) || 0;
+}
+
 export default async function handler(req, res) {
   const id = String(req.query.id || "").trim();
-  const origin = `https://${req.headers.host}`;
+  const host = String(req.headers.host || "localhost:3000");
+  const forwardedProto = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim();
+  const proto = forwardedProto || (host.startsWith("localhost") ? "http" : "https");
+  const origin = `${proto}://${host}`;
   let title = "Ruta 593 Garage | Catálogo Diecast Ecuador";
   let desc = "Hot Wheels y autos de colección en Ecuador. Pide por WhatsApp.";
   let image = "";
@@ -20,7 +44,7 @@ export default async function handler(req, res) {
         row,
         id: g(row, ["id", "ID", "Id"]) || String(i + 1).padStart(3, "0"),
         name: g(row, ["modelo", "Modelo", "MODELO"]),
-        price: parseFloat(g(row, ["Precio", "precio", "PRECIO"]).replace(/[^0-9.,]/g, "").replace(",", ".")) || 0
+        price: parsePrice(g(row, ["Precio", "precio", "PRECIO"]))
       }))
       .filter(p => p.name || p.price > 0)
       .map(p => { let key = p.id, n = 2; while (seen.has(key)) key = `${p.id}-${n++}`; seen.add(key); return { ...p, key }; });

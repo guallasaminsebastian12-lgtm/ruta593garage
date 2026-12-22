@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://res.cloudinary.com data:; connect-src 'self';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://res.cloudinary.com data:; connect-src 'self';" />
 <title>Ruta 593 Garage | Catálogo Diecast Ecuador</title>
 <meta name="description" content="Hot Wheels y autos de colección en Ecuador. Pide por WhatsApp." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ruta 593 Garage | Catálogo Diecast Ecuador" />
+<meta property="og:description" content="Hot Wheels y autos de colección en Ecuador. Pide por WhatsApp." />
 <meta name="theme-color" content="#F6F7F9" />
 <meta name="color-scheme" content="light" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,10 +48,10 @@
 </main>
 
 <div class="dockw"><nav class="dock" aria-label="Navegación">
-  <button type="button" class="di on" id="navHome" title="Catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></button>
-  <button type="button" class="di" id="navFav" title="Guardados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="fc" id="favN">0</span></button>
+  <button type="button" class="di on" id="navHome" title="Catálogo" aria-label="Catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></button>
+  <button type="button" class="di" id="navFav" title="Guardados" aria-label="Guardados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="fc" id="favN">0</span></button>
   <button type="button" class="lote" id="openLote"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/></svg><span>Carrito</span><b id="loteN">0</b></button>
-  <button type="button" class="di" id="navInfo" title="Envíos y pagos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
+  <button type="button" class="di" id="navInfo" title="Envíos y pagos" aria-label="Envíos y pagos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
 </nav></div>
 
 <div class="ov" id="ovDetail"><div class="sheet">
@@ -57,7 +60,7 @@
 </div></div>
 
 <div class="ov" id="ovFilter"><div class="sheet">
-  <div class="sh"><button type="button" class="cb" data-act="close">×</button><span class="st">Filtrar y Ordenar</span><button type="button" data-act="resetF" style="background:none;border:0;color:var(--ac);font-weight:700;font-size:.78rem">Limpiar</button></div>
+  <div class="sh"><button type="button" class="cb" data-act="close" aria-label="Cerrar">×</button><span class="st">Filtrar y Ordenar</span><button type="button" data-act="resetF" style="background:none;border:0;color:var(--ac);font-weight:700;font-size:.78rem">Limpiar</button></div>
   <div class="sb">
     <div><div class="gt">Ordenar por</div><div class="cw" id="sortC">
       <button type="button" class="fc2 on" data-act="sort" data-v="default">Destacados</button>
@@ -71,12 +74,12 @@
 </div></div>
 
 <div class="ov" id="ovLote"><div class="sheet">
-  <div class="sh"><button type="button" class="cb" data-act="close">×</button><span class="st">Tu Carrito <span class="cn" id="loteCount"></span></span><button type="button" data-act="emptyLote" style="background:none;border:0;color:var(--sold);font-weight:700;font-size:.76rem">Vaciar</button></div>
+  <div class="sh"><button type="button" class="cb" data-act="close" aria-label="Cerrar">×</button><span class="st">Tu Carrito <span class="cn" id="loteCount"></span></span><button type="button" data-act="emptyLote" style="background:none;border:0;color:var(--sold);font-weight:700;font-size:.76rem">Vaciar</button></div>
   <div class="sb" id="loteBody"></div><div class="sf" id="loteFoot" style="flex-direction:column;align-items:stretch"></div>
 </div></div>
 
 <div class="ov" id="ovInfo"><div class="sheet">
-  <div class="sh"><button type="button" class="cb" data-act="close">×</button><span class="st">Envíos y Pagos</span><span style="width:34px"></span></div>
+  <div class="sh"><button type="button" class="cb" data-act="close" aria-label="Cerrar">×</button><span class="st">Envíos y Pagos</span><span style="width:34px"></span></div>
   <div class="sb"><div class="bg2">
     <div class="bx">🏦<small>Métodos de pago</small>Transferencia, Deuna y Efectivo</div>
     <div class="bx">🚚<small>Envíos nacionales</small>Servientrega a todo el Ecuador</div>

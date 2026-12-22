@@ -30,6 +30,34 @@ import {
   setActive
 } from './ui.js';
 
+const filterDraft = {
+  brand: state.st.brand,
+  sort: state.st.sort
+};
+
+function syncFilterUI() {
+  filterDraft.brand = state.st.brand;
+  filterDraft.sort = state.st.sort;
+  $('hideSold').checked = state.st.hideSold;
+  setActive('#sortC .fc2', 'v', state.st.sort);
+  setActive('#brandC .fc2', 'v', state.st.brand);
+}
+
+function closeModal() {
+  const wasFilterOpen = $('ovFilter').classList.contains('open');
+  closeO();
+  if (wasFilterOpen) syncFilterUI();
+}
+
+function clearShared() {
+  if (state.st.shared !== null || new URLSearchParams(location.search).has('auto')) {
+    state.st.shared = null;
+    const url = new URL(location.href);
+    url.searchParams.delete('auto');
+    history.replaceState({}, '', url.pathname + url.search + url.hash);
+  }
+}
+
 function setFav(id) {
   const isFav = toggleFav(id);
   toast(isFav ? 'Guardado en favoritos' : 'Quitado de guardados');
@@ -61,8 +89,9 @@ function checkout() {
   if (!items.length) return;
 
   let total = 0;
+  const hasPendingPrice = items.some(p => p.price <= 0);
   const lines = items.map(p => {
-    const t = p.price * p.qty;
+    const t = p.price > 0 ? p.price * p.qty : 0;
     total += t;
     return `• ${p.qty}x *${p.fullModel}* (#${p.id}) — ${money(t)}`;
   });
@@ -73,6 +102,7 @@ function checkout() {
     ...lines,
     '',
     `*Total estimado:* ${money(total)}`,
+    ...(hasPendingPrice ? ['Nota: hay piezas con precio por confirmar.'] : []),
     '¿Me confirmas disponibilidad y datos para el pago?'
   ].join('\n');
 
@@ -130,7 +160,7 @@ document.addEventListener('click', e => {
         addCart(id);
         break;
       case 'addClose':
-        if (addCart(id)) closeO();
+        if (addCart(id)) closeModal();
         break;
       case 'share':
         share(id);
@@ -149,31 +179,32 @@ document.addEventListener('click', e => {
         break;
       case 'cat':
         st.cat = v;
-        st.shared = null;
+        clearShared();
         setActive('#cats .cat', 'v', v);
         render();
         break;
       case 'brand':
-        st.brand = v;
+        filterDraft.brand = v;
         setActive('#brandC .fc2', 'v', v);
         break;
       case 'sort':
-        st.sort = v;
+        filterDraft.sort = v;
         setActive('#sortC .fc2', 'v', v);
         break;
       case 'applyF':
+        st.brand = filterDraft.brand;
+        st.sort = filterDraft.sort;
         st.hideSold = $('hideSold').checked;
+        clearShared();
         filterDot();
-        closeO();
+        closeModal();
         render();
         break;
       case 'resetF':
         st.brand = 'TODAS';
         st.sort = 'default';
         st.hideSold = false;
-        $('hideSold').checked = false;
-        setActive('#sortC .fc2', 'v', 'default');
-        setActive('#brandC .fc2', 'v', 'TODAS');
+        syncFilterUI();
         filterDot();
         render();
         break;
@@ -184,21 +215,20 @@ document.addEventListener('click', e => {
         render();
         break;
       case 'clearShared':
-        st.shared = null;
-        history.replaceState({}, '', location.pathname);
+        clearShared();
         render();
         break;
       case 'close':
-        closeO();
+        closeModal();
         break;
     }
     return;
   }
-  if (e.target.classList.contains('ov')) closeO();
+  if (e.target.classList.contains('ov')) closeModal();
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeO();
+  if (e.key === 'Escape') closeModal();
 });
 
 document.addEventListener(
@@ -215,6 +245,7 @@ document.addEventListener(
 
 let qt;
 $('q').addEventListener('input', e => {
+  clearShared();
   state.st.search = e.target.value;
   $('xs').classList.toggle('on', !!state.st.search);
   clearTimeout(qt);
@@ -222,30 +253,41 @@ $('q').addEventListener('input', e => {
 });
 
 $('xs').addEventListener('click', () => {
+  clearShared();
   state.st.search = '';
   $('q').value = '';
   $('xs').classList.remove('on');
   render();
 });
 
-$('openF').addEventListener('click', () => openO('ovFilter'));
+$('openF').addEventListener('click', () => {
+  syncFilterUI();
+  openO('ovFilter');
+});
 $('openLote').addEventListener('click', () => {
   renderLote();
   openO('ovLote');
 });
 $('navInfo').addEventListener('click', () => openO('ovInfo'));
 $('navHome').addEventListener('click', () => {
+  clearShared();
   state.st.onlyFavs = false;
   $('navHome').classList.add('on');
   $('navFav').classList.remove('on');
   render();
 });
 $('navFav').addEventListener('click', () => {
+  clearShared();
   state.st.onlyFavs = !state.st.onlyFavs;
   $('navFav').classList.toggle('on', state.st.onlyFavs);
   $('navHome').classList.toggle('on', !state.st.onlyFavs);
   render();
 });
+
+const infoWa = document.querySelector('#ovInfo .sf a');
+if (infoWa) {
+  infoWa.href = `https://wa.me/${WA}?text=${encodeURIComponent('Hola Ruta 593 Garage, tengo una consulta sobre el catálogo.')}`;
+}
 
 async function load() {
   renderSkeletons();

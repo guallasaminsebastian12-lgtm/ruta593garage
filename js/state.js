@@ -43,6 +43,9 @@ export function persistState() {
 export function setCatalog(items) {
   state.all = items;
 
+  const validIds = new Set(items.map(p => p.id));
+  state.favs = state.favs.filter(id => validIds.has(id));
+
   state.cart = state.cart.filter(c => {
     const p = byId(c.id);
     if (!p || p.isSold) return false;

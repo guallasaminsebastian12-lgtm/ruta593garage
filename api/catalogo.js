@@ -60,7 +60,7 @@ module.exports = async function handler(req, res) {
       return res.status(502).json({ error: "Error al obtener el inventario" });
     }
 
-    const csvText = await response.text();
+    const csvText = (await response.text()).replace(/^\uFEFF/, "");
     const rows = parseCSV(csvText);
 
     if (rows.length < 2) {
@@ -76,11 +76,10 @@ module.exports = async function handler(req, res) {
         });
         return obj;
       })
-      .filter(item =>
-        item.modelo &&
-        item.modelo.toLowerCase() !== "modelo" &&
-        item.modelo !== ""
-      );
+      .filter(item => {
+        const modelo = (item.modelo || item.Modelo || item.MODELO || "").trim();
+        return modelo !== "" && modelo.toLowerCase() !== "modelo";
+      });
 
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=15, stale-while-revalidate=30");
