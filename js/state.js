@@ -1,4 +1,4 @@
-import { PAL, STORAGE_KEYS } from './config.js';
+import { PAL, STORAGE_KEYS, NEW_COUNT } from './config.js';
 
 const readJ = k => {
   try {
@@ -41,9 +41,16 @@ export function persistState() {
 }
 
 export function setCatalog(items) {
-  state.all = items;
+  const newIds = new Set(
+    items
+      .filter(p => !p.isSold)
+      .sort((a, b) => b.order - a.order)
+      .slice(0, NEW_COUNT)
+      .map(p => p.id)
+  );
+  state.all = items.map(p => ({ ...p, isNew: newIds.has(p.id) }));
 
-  const validIds = new Set(items.map(p => p.id));
+  const validIds = new Set(state.all.map(p => p.id));
   state.favs = state.favs.filter(id => validIds.has(id));
 
   state.cart = state.cart.filter(c => {
@@ -95,12 +102,13 @@ export function filtered() {
   }
 
   const cmp = {
-    'price-asc': (a, b) => a.price - b.price,
-    'price-desc': (a, b) => b.price - a.price,
+    default: (a, b) => b.order - a.order,
+    'price-asc': (a, b) => (a.price - b.price) || (b.order - a.order),
+    'price-desc': (a, b) => (b.price - a.price) || (b.order - a.order),
     'name-asc': (a, b) => a.name.localeCompare(b.name)
-  }[st.sort];
+  }[st.sort] || ((a, b) => b.order - a.order);
 
-  return l.sort((a, b) => (a.isSold - b.isSold) || (cmp ? cmp(a, b) : 0));
+  return l.sort((a, b) => (a.isSold - b.isSold) || cmp(a, b));
 }
 
 export function toggleFav(id) {

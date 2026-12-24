@@ -49,6 +49,7 @@ function cardHTML(p) {
   <div class="media" data-act="open" data-id="${id}">
     <img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">
     <button type="button" class="fav${fav ? ' on' : ''}" data-act="fav" data-id="${id}" aria-label="Guardar">${HEART(fav)}</button>
+    ${!p.isSold && p.isNew ? '<span class="flag new">Nuevo</span>' : ''}
     ${p.isSold ? '<span class="flag red">Agotado</span>' : p.stock === 1 ? '<span class="flag">Última</span>' : ''}
   </div>
   <div class="info">

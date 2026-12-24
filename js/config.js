@@ -1,6 +1,7 @@
 export const WA = '593961323817';
 export const API = '/api/catalogo';
 export const PAL = ['#FF4D00', '#2563EB', '#D97706', '#16A34A', '#9333EA', '#0891B2', '#DB2777'];
+export const NEW_COUNT = 30;
 
 export const STORAGE_KEYS = {
   CART: 'r593_cart',

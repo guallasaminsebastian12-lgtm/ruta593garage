@@ -442,6 +442,13 @@ main {
   background: rgba(220, 38, 38, .9);
 }
 
+.flag.new {
+  top: 7px;
+  bottom: auto;
+  background: var(--ac);
+  color: #fff;
+}
+
 .info {
   padding: .55rem .28rem .2rem;
   display: flex;

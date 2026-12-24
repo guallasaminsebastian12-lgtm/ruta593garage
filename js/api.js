@@ -46,6 +46,7 @@ export function normalize(r, i) {
 
   return {
     id: g(['id', 'ID', 'Id']) || String(i + 1).padStart(3, '0'),
+    order: i,
     fullModel,
     name,
     series,
