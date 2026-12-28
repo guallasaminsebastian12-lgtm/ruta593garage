@@ -8,6 +8,7 @@
   display: none;
   align-items: flex-end;
   justify-content: center;
+  overscroll-behavior: contain;
 }
 
 .ov.open {
@@ -79,6 +80,8 @@
 .sb {
   padding: 0 1.1rem 1rem;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: .85rem;
@@ -395,6 +398,59 @@
   display: flex;
   flex-direction: column;
   gap: .3rem;
+}
+
+.lopts {
+  display: flex;
+  flex-direction: column;
+  gap: .42rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--bd);
+}
+
+.lopt {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  flex-wrap: wrap;
+}
+
+.lopt > small {
+  font-size: .68rem;
+  font-weight: 800;
+  color: var(--ink2);
+  min-width: 48px;
+}
+
+.lopt .fc2 {
+  padding: .3rem .65rem;
+  font-size: .7rem;
+}
+
+.eact {
+  margin-top: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+}
+
+.ebtn {
+  background: var(--dk);
+  color: #fff;
+  border: 0;
+  border-radius: 99px;
+  padding: .48rem .92rem;
+  font-size: .74rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.ebtn.wa {
+  background: var(--wa);
 }
 
 .sr {

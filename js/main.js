@@ -35,6 +35,19 @@ const filterDraft = {
   sort: state.st.sort
 };
 
+let modalHistoryPushed = false;
+let ignoringPop = false;
+let pendingUrlClean = false;
+let confirmEmpty = false;
+let emptyTimer;
+
+function resetEmptyConfirm() {
+  confirmEmpty = false;
+  clearTimeout(emptyTimer);
+  const btn = $('btnEmptyLote');
+  if (btn) btn.textContent = 'Vaciar';
+}
+
 function syncFilterUI() {
   filterDraft.brand = state.st.brand;
   filterDraft.sort = state.st.sort;
@@ -43,11 +56,43 @@ function syncFilterUI() {
   setActive('#brandC .fc2', 'v', state.st.brand);
 }
 
+function openModal(id) {
+  if (!modalHistoryPushed) {
+    history.pushState({ modal: id }, '');
+    modalHistoryPushed = true;
+  }
+  openO(id);
+}
+
 function closeModal() {
   const wasFilterOpen = $('ovFilter').classList.contains('open');
+  resetEmptyConfirm();
   closeO();
   if (wasFilterOpen) syncFilterUI();
+  if (modalHistoryPushed) {
+    modalHistoryPushed = false;
+    ignoringPop = true;
+    history.back();
+  }
 }
+
+window.addEventListener('popstate', () => {
+  if (ignoringPop) {
+    ignoringPop = false;
+    if (pendingUrlClean) {
+      pendingUrlClean = false;
+      clearShared();
+    }
+    return;
+  }
+  modalHistoryPushed = false;
+  if (document.querySelector('.ov.open')) {
+    const wasFilterOpen = $('ovFilter').classList.contains('open');
+    resetEmptyConfirm();
+    closeO();
+    if (wasFilterOpen) syncFilterUI();
+  }
+});
 
 function clearShared() {
   if (state.st.shared !== null || new URLSearchParams(location.search).has('auto')) {
@@ -79,6 +124,7 @@ function qty(id, d) {
   const res = changeQty(id, d);
   if (!res.changed) return;
   if (res.msg) toast(res.msg);
+  if (!state.cart.length) resetEmptyConfirm();
   save();
   renderLote();
   render();
@@ -96,6 +142,10 @@ function checkout() {
     return `• ${p.qty}x *${p.fullModel}* (#${p.id}) — ${money(t)}`;
   });
 
+  const prefLines = [];
+  if (state.prefs.delivery) prefLines.push(`Entrega: ${state.prefs.delivery}`);
+  if (state.prefs.payment) prefLines.push(`Pago: ${state.prefs.payment}`);
+
   const m = [
     'Hola *Ruta 593 Garage*, quiero hacer este pedido:',
     '',
@@ -103,6 +153,8 @@ function checkout() {
     '',
     `*Total estimado:* ${money(total)}`,
     ...(hasPendingPrice ? ['Nota: hay piezas con precio por confirmar.'] : []),
+    ...(prefLines.length ? ['', ...prefLines] : []),
+    '',
     '¿Me confirmas disponibilidad y datos para el pago?'
   ].join('\n');
 
@@ -111,10 +163,12 @@ function checkout() {
 
 async function share(id) {
   const p = byId(id);
-  const url = `${location.origin}/a/${encodeURIComponent(id)}`;
+  const canonicalId = p ? p.id : String(id ?? '');
+  const url = `${location.origin}/a/${encodeURIComponent(canonicalId)}`;
+  const title = p ? `${p.name} | Ruta 593 Garage` : 'Ruta 593 Garage';
   if (navigator.share) {
     try {
-      await navigator.share({ title: `${p.name} | Ruta 593 Garage`, url });
+      await navigator.share({ title, url });
       return;
     } catch (e) {
       if (e.name === 'AbortError') return;
@@ -148,10 +202,15 @@ document.addEventListener('click', e => {
     switch (t.dataset.act) {
       case 'open':
         renderDetail(id);
-        openO('ovDetail');
+        openModal('ovDetail');
         break;
       case 'openInfo':
-        openO('ovInfo');
+        openModal('ovInfo');
+        break;
+      case 'openLoteFromDetail':
+        closeO();
+        renderLote();
+        openModal('ovLote');
         break;
       case 'fav':
         setFav(id);
@@ -170,9 +229,18 @@ document.addEventListener('click', e => {
         break;
       case 'rm':
         removeCartItem(id);
+        if (!state.cart.length) resetEmptyConfirm();
         save();
         renderLote();
         render();
+        break;
+      case 'prefD':
+        state.prefs.delivery = state.prefs.delivery === v ? '' : v;
+        setActive('#loteFoot [data-act="prefD"]', 'v', state.prefs.delivery);
+        break;
+      case 'prefP':
+        state.prefs.payment = state.prefs.payment === v ? '' : v;
+        setActive('#loteFoot [data-act="prefP"]', 'v', state.prefs.payment);
         break;
       case 'checkout':
         checkout();
@@ -195,24 +263,63 @@ document.addEventListener('click', e => {
         st.brand = filterDraft.brand;
         st.sort = filterDraft.sort;
         st.hideSold = $('hideSold').checked;
-        clearShared();
+        if (modalHistoryPushed) {
+          state.st.shared = null;
+          pendingUrlClean = true;
+        } else {
+          clearShared();
+        }
+        buildCats();
         filterDot();
         closeModal();
         render();
         break;
       case 'resetF':
+        filterDraft.brand = 'TODAS';
+        filterDraft.sort = 'default';
+        $('hideSold').checked = false;
+        setActive('#sortC .fc2', 'v', 'default');
+        setActive('#brandC .fc2', 'v', 'TODAS');
+        break;
+      case 'clearAllF':
+        clearShared();
+        st.search = '';
+        st.cat = 'TODOS';
         st.brand = 'TODAS';
         st.sort = 'default';
         st.hideSold = false;
+        st.onlyFavs = false;
+        $('q').value = '';
+        $('xs').classList.remove('on');
+        $('navHome').classList.add('on');
+        $('navFav').classList.remove('on');
         syncFilterUI();
+        buildCats();
         filterDot();
         render();
         break;
+      case 'goHome':
+        clearShared();
+        st.onlyFavs = false;
+        $('navHome').classList.add('on');
+        $('navFav').classList.remove('on');
+        render();
+        break;
       case 'emptyLote':
+        if (!state.cart.length) break;
+        if (!confirmEmpty) {
+          confirmEmpty = true;
+          t.textContent = '¿Seguro?';
+          clearTimeout(emptyTimer);
+          emptyTimer = setTimeout(resetEmptyConfirm, 3000);
+          break;
+        }
+        resetEmptyConfirm();
         emptyCart();
         save();
         renderLote();
         render();
+        toast('Carrito vaciado');
         break;
       case 'clearShared':
         clearShared();
@@ -237,6 +344,7 @@ document.addEventListener(
     const i = e.target;
     if (i.tagName === 'IMG' && !i.dataset.fb) {
       i.dataset.fb = 1;
+      i.removeAttribute('srcset');
       i.src = placeholder(i.alt);
     }
   },
@@ -262,13 +370,14 @@ $('xs').addEventListener('click', () => {
 
 $('openF').addEventListener('click', () => {
   syncFilterUI();
-  openO('ovFilter');
+  openModal('ovFilter');
 });
 $('openLote').addEventListener('click', () => {
+  resetEmptyConfirm();
   renderLote();
-  openO('ovLote');
+  openModal('ovLote');
 });
-$('navInfo').addEventListener('click', () => openO('ovInfo'));
+$('navInfo').addEventListener('click', () => openModal('ovInfo'));
 $('navHome').addEventListener('click', () => {
   clearShared();
   state.st.onlyFavs = false;

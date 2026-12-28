@@ -44,11 +44,33 @@ export function placeholder(label) {
   );
 }
 
-export function photoUrl(u, label) {
+const CLD_VARIANTS = {
+  thumb: 'f_auto,q_auto:eco,c_limit,w_160',
+  card: 'f_auto,q_auto:eco,c_limit,w_420',
+  card2x: 'f_auto,q_auto:eco,c_limit,w_720',
+  detail: 'f_auto,q_auto:good,c_limit,w_960'
+};
+
+const isTransformableCloudinary = u =>
+  Boolean(
+    u &&
+      u.startsWith('https://res.cloudinary.com/') &&
+      u.includes('/upload/') &&
+      !/\/upload\/[^/]*(f_auto|q_auto|w_\d+)/.test(u)
+  );
+
+export function photoUrl(u, label, variant = 'card') {
   if (u && u.startsWith('https://res.cloudinary.com/')) {
-    return u.includes('/upload/') && !/\/upload\/[^/]*(f_auto|q_auto|w_\d+)/.test(u)
-      ? u.replace('/upload/', '/upload/f_auto,q_auto:eco,w_800/')
-      : u;
+    if (isTransformableCloudinary(u)) {
+      const tr = CLD_VARIANTS[variant] || CLD_VARIANTS.card;
+      return u.replace('/upload/', `/upload/${tr}/`);
+    }
+    return u;
   }
   return placeholder(label);
+}
+
+export function photoSrcset(u, label) {
+  if (!isTransformableCloudinary(u)) return '';
+  return `${photoUrl(u, label, 'card')} 420w, ${photoUrl(u, label, 'card2x')} 720w`;
 }

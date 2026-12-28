@@ -1,4 +1,4 @@
-import { API, titleCase, photoUrl } from './config.js';
+import { API, titleCase, photoUrl, photoSrcset } from './config.js';
 
 export function parsePrice(raw) {
   const s = String(raw ?? '').replace(/[^0-9.,]/g, '');
@@ -44,6 +44,8 @@ export function normalize(r, i) {
     series = p.slice(1).join(' - ').trim();
   }
 
+  const rawFoto = g(['foto', 'Foto', 'FOTO']);
+
   return {
     id: g(['id', 'ID', 'Id']) || String(i + 1).padStart(3, '0'),
     order: i,
@@ -56,7 +58,10 @@ export function normalize(r, i) {
     isSold,
     stock: isSold ? 0 : (isNaN(stock) || stock < 1 ? 1 : stock),
     fabricante: g(['fabricante', 'Fabricante', 'FABRICANTE']) || 'Hot Wheels',
-    photo: photoUrl(g(['foto', 'Foto', 'FOTO']), name)
+    photo: photoUrl(rawFoto, name, 'card'),
+    photoSrcset: photoSrcset(rawFoto, name),
+    photoSm: photoUrl(rawFoto, name, 'thumb'),
+    photoLg: photoUrl(rawFoto, name, 'detail')
   };
 }
 

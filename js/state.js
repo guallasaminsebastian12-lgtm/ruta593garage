@@ -15,6 +15,12 @@ const writeJ = (k, v) => {
   } catch {}
 };
 
+export const normText = s =>
+  String(s ?? '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
 export const state = {
   all: [],
   cats: [],
@@ -22,6 +28,10 @@ export const state = {
   cart: readJ(STORAGE_KEYS.CART),
   favs: readJ(STORAGE_KEYS.FAVS),
   detailId: null,
+  prefs: {
+    delivery: '',
+    payment: ''
+  },
   st: {
     search: '',
     cat: 'TODOS',
@@ -33,7 +43,11 @@ export const state = {
   }
 };
 
-export const byId = id => state.all.find(p => p.id === id);
+export const byId = id => {
+  if (id == null) return undefined;
+  const target = String(id).toLowerCase();
+  return state.all.find(p => p.id.toLowerCase() === target);
+};
 
 export function persistState() {
   writeJ(STORAGE_KEYS.CART, state.cart);
@@ -48,22 +62,33 @@ export function setCatalog(items) {
       .slice(0, NEW_COUNT)
       .map(p => p.id)
   );
-  state.all = items.map(p => ({ ...p, isNew: newIds.has(p.id) }));
+  state.all = items.map(p => ({
+    ...p,
+    isNew: newIds.has(p.id),
+    searchText: normText(`${p.fullModel} ${p.series} ${p.fabricante} ${p.tipoLabel} #${p.id}`)
+  }));
 
-  const validIds = new Set(state.all.map(p => p.id));
-  state.favs = state.favs.filter(id => validIds.has(id));
+  const byLowerId = new Map(state.all.map(p => [p.id.toLowerCase(), p]));
 
-  state.cart = state.cart.filter(c => {
-    const p = byId(c.id);
-    if (!p || p.isSold) return false;
-    c.qty = Math.min(Math.max(1, c.qty | 0), p.stock);
-    return true;
+  const seenFavs = new Set();
+  state.favs = state.favs
+    .map(id => byLowerId.get(String(id).toLowerCase())?.id)
+    .filter(id => id && !seenFavs.has(id) && seenFavs.add(id));
+
+  const mergedCart = new Map();
+  state.cart.forEach(c => {
+    const p = byLowerId.get(String(c?.id ?? '').toLowerCase());
+    if (!p || p.isSold) return;
+    const prev = mergedCart.get(p.id) || 0;
+    mergedCart.set(p.id, Math.min(Math.max(1, (c.qty | 0) + prev), p.stock));
   });
+  state.cart = [...mergedCart.entries()].map(([id, qty]) => ({ id, qty }));
 
   const m = new Map();
   state.all.forEach(p => {
-    const e = m.get(p.tipoKey) || { key: p.tipoKey, label: p.tipoLabel, n: 0 };
+    const e = m.get(p.tipoKey) || { key: p.tipoKey, label: p.tipoLabel, n: 0, avail: 0 };
     e.n++;
+    if (!p.isSold) e.avail++;
     m.set(p.tipoKey, e);
   });
 
@@ -96,9 +121,10 @@ export function filtered() {
   if (st.brand !== 'TODAS') l = l.filter(p => p.fabricante.toUpperCase() === st.brand);
   if (st.hideSold) l = l.filter(p => !p.isSold);
 
-  const q = st.search.toLowerCase().trim();
+  const q = normText(st.search).trim();
   if (q) {
-    l = l.filter(p => `${p.fullModel} ${p.fabricante} ${p.tipoLabel} ${p.id}`.toLowerCase().includes(q));
+    const tokens = q.split(/\s+/);
+    l = l.filter(p => tokens.every(tok => p.searchText.includes(tok)));
   }
 
   const cmp = {
@@ -112,17 +138,20 @@ export function filtered() {
 }
 
 export function toggleFav(id) {
-  state.favs = state.favs.includes(id)
-    ? state.favs.filter(f => f !== id)
-    : [...state.favs, id];
-  return state.favs.includes(id);
+  const canonical = byId(id)?.id ?? String(id);
+  const target = canonical.toLowerCase();
+  const exists = state.favs.some(f => f.toLowerCase() === target);
+  state.favs = exists
+    ? state.favs.filter(f => f.toLowerCase() !== target)
+    : [...state.favs, canonical];
+  return !exists;
 }
 
 export function addToCart(id) {
   const p = byId(id);
   if (!p || p.isSold) return { ok: false };
 
-  const e = state.cart.find(c => c.id === id);
+  const e = state.cart.find(c => c.id.toLowerCase() === p.id.toLowerCase());
   if (e) {
     if (e.qty >= p.stock) {
       return { ok: false, msg: `Stock máximo disponible: ${p.stock}` };
@@ -131,12 +160,13 @@ export function addToCart(id) {
     return { ok: true, msg: `Cantidad actualizada (${e.qty})` };
   }
 
-  state.cart.push({ id, qty: 1 });
+  state.cart.push({ id: p.id, qty: 1 });
   return { ok: true, msg: 'Agregado al carrito' };
 }
 
 export function changeQty(id, d) {
-  const i = state.cart.findIndex(c => c.id === id);
+  const target = String(id ?? '').toLowerCase();
+  const i = state.cart.findIndex(c => c.id.toLowerCase() === target);
   const p = byId(id);
   if (i < 0) return { changed: false };
 
@@ -153,7 +183,8 @@ export function changeQty(id, d) {
 }
 
 export function removeCartItem(id) {
-  state.cart = state.cart.filter(c => c.id !== id);
+  const target = String(id ?? '').toLowerCase();
+  state.cart = state.cart.filter(c => c.id.toLowerCase() !== target);
 }
 
 export function emptyCart() {
