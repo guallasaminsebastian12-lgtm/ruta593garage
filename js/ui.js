@@ -402,8 +402,14 @@ export function renderLote(noticeLines = null) {
     .join('');
 
   const { delivery, payment } = state.prefs;
-  const deliveryOpts = ['Quito (entrega local)', 'Servientrega (provincia)']
-    .map(v => `<button type="button" class="fc2${delivery === v ? ' on' : ''}" data-act="prefD" data-v="${esc(v)}">${esc(v)}</button>`)
+  const deliveryOpts = [
+    ['Quito (entrega local)', 'Quito (local)'],
+    ['Servientrega (provincia)', 'Servientrega']
+  ]
+    .map(
+      ([val, label]) =>
+        `<button type="button" class="fc2${delivery === val ? ' on' : ''}" data-act="prefD" data-v="${esc(val)}">${esc(label)}</button>`
+    )
     .join('');
   const paymentOpts = ['Deuna', 'Transferencia', 'Efectivo']
     .map(v => `<button type="button" class="fc2${payment === v ? ' on' : ''}" data-act="prefP" data-v="${esc(v)}">${esc(v)}</button>`)
