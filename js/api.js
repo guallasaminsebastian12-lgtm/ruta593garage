@@ -1,4 +1,7 @@
 import { API, titleCase, photoUrl, photoSrcset } from './config.js';
+import { parsePrice, normalizeRow, normalizeRows } from './core/catalog-core.mjs';
+
+export { parsePrice };
 
 const VEHICLE_BRAND_PATTERNS = [
   [/\balfa\s+romeo\b/i, 'Alfa Romeo'],
@@ -92,96 +95,48 @@ export function extractVehicleBrand(text) {
   return '';
 }
 
-export function parsePrice(raw) {
-  const s = String(raw ?? '').replace(/[^0-9.,]/g, '');
-  if (!s) return 0;
-  const lastComma = s.lastIndexOf(',');
-  const lastDot = s.lastIndexOf('.');
-  let norm = s;
-  if (lastComma > -1 && lastDot > -1) {
-    norm = lastDot > lastComma
-      ? s.replace(/,/g, '')
-      : s.replace(/\./g, '').replace(',', '.');
-  } else if (lastComma > -1) {
-    const parts = s.split(',');
-    norm = parts.length > 2 || /^[1-9]\d{0,2},\d{3}$/.test(s)
-      ? s.replace(/,/g, '')
-      : s.replace(',', '.');
-  } else if (s.indexOf('.') !== lastDot) {
-    norm = s.replace(/\./g, '');
-  }
-  return parseFloat(norm) || 0;
+function enrichItem(base) {
+  const vehicleBrand =
+    base.marca || extractVehicleBrand(base.name) || extractVehicleBrand(base.fullModel);
+  return {
+    id: base.id,
+    order: base.order,
+    fullModel: base.fullModel,
+    name: base.name,
+    series: base.series,
+    hasExplicitSeries: base.hasExplicitSeries,
+    vehicleBrand,
+    tipoKey: base.tipo.toUpperCase(),
+    tipoLabel: titleCase(base.tipo),
+    price: base.price,
+    isSold: base.isSold,
+    stock: base.stock,
+    fabricante: base.fabricante,
+    photo: photoUrl(base.foto, base.name, 'card'),
+    photoSrcset: photoSrcset(base.foto, base.name),
+    photoSm: photoUrl(base.foto, base.name, 'thumb'),
+    photoLg: photoUrl(base.foto, base.name, 'detail')
+  };
 }
 
 export function normalize(r, i) {
-  const g = ks => {
-    for (const k of ks) {
-      if (r[k] != null && String(r[k]).trim() !== '') return String(r[k]).trim();
-    }
-    return '';
-  };
-
-  const fullModel = g(['modelo', 'Modelo', 'MODELO']) || 'Modelo sin nombre';
-  const tipo = g(['Tipo', 'tipo', 'TIPO']) || 'Otros';
-  const rawSerie = g(['Serie', 'serie', 'SERIE']);
-  const price = parsePrice(g(['Precio', 'precio', 'PRECIO']));
-  const stock = parseInt(g(['Stock', 'stock', 'STOCK']), 10);
-  const estado = g(['Estado', 'estado', 'ESTADO']).toUpperCase();
-  const isSold = estado.includes('AGOTADO') || estado.includes('VENDIDO') || (!isNaN(stock) && stock <= 0);
-
-  let name = fullModel;
-  let series = rawSerie || tipo;
-  let hasExplicitSeries = Boolean(rawSerie);
-  if (fullModel.includes(' - ')) {
-    const p = fullModel.split(' - ');
-    name = p[0].trim() || fullModel;
-    const extractedSeries = p.slice(1).join(' - ').trim();
-    if (extractedSeries) {
-      series = extractedSeries;
-      hasExplicitSeries = true;
-    }
-  }
-
-  const vehicleBrand = extractVehicleBrand(name) || extractVehicleBrand(fullModel);
-  const rawFoto = g(['foto', 'Foto', 'FOTO']);
-
-  return {
-    id: g(['id', 'ID', 'Id']) || String(i + 1).padStart(3, '0'),
-    order: i,
-    fullModel,
-    name,
-    series,
-    hasExplicitSeries,
-    vehicleBrand,
-    tipoKey: tipo.toUpperCase(),
-    tipoLabel: titleCase(tipo),
-    price,
-    isSold,
-    stock: isSold ? 0 : (isNaN(stock) || stock < 1 ? 1 : stock),
-    fabricante: g(['fabricante', 'Fabricante', 'FABRICANTE']) || 'Hot Wheels',
-    photo: photoUrl(rawFoto, name, 'card'),
-    photoSrcset: photoSrcset(rawFoto, name),
-    photoSm: photoUrl(rawFoto, name, 'thumb'),
-    photoLg: photoUrl(rawFoto, name, 'detail')
-  };
+  return enrichItem(normalizeRow(r, i));
 }
 
-export async function fetchCatalog() {
-  const res = await fetch(API);
+export async function fetchCatalog(timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  let res;
+  try {
+    res = await fetch(API, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+
   if (!res.ok) throw new Error('HTTP ' + res.status);
 
   const data = await res.json();
   const rows = Array.isArray(data) ? data : (data.productos || data.items || []);
-  const seen = new Set();
-
-  return rows
-    .map(normalize)
-    .filter(p => p.fullModel !== 'Modelo sin nombre' || p.price > 0)
-    .map(p => {
-      let id = p.id;
-      let n = 2;
-      while (seen.has(id)) id = `${p.id}-${n++}`;
-      seen.add(id);
-      return { ...p, id };
-    });
+  return normalizeRows(rows).map(enrichItem);
 }

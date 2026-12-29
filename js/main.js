@@ -21,6 +21,9 @@ import {
   buildCats,
   buildBrands,
   render,
+  syncCardFav,
+  syncCardCart,
+  syncAllCardsCart,
   renderProductPage,
   isProductPageOpen,
   renderLote,
@@ -60,6 +63,12 @@ let emptyTimer;
 
 let initialRouteHandled = false;
 let isLoadingCatalog = false;
+let catalogGridDirty = true;
+
+function renderCatalogNow() {
+  render();
+  catalogGridDirty = false;
+}
 
 function updateHeaderScroll() {
   const hdr = $('hdr');
@@ -173,6 +182,9 @@ export function openProductPage(id, opts = {}) {
 function showCatalogDom(targetScrollY) {
   $('productDetailView').hidden = true;
   $('catalogView').hidden = false;
+  if (catalogGridDirty) {
+    renderCatalogNow();
+  }
   state.detailId = null;
   pdSelectedQty = 1;
   document.title = DEFAULT_TITLE;
@@ -298,7 +310,7 @@ function setFav(id) {
   const isFav = toggleFav(id);
   toast(isFav ? 'Guardado en favoritos' : 'Quitado de guardados');
   save();
-  render();
+  syncCardFav(id);
   refreshOpenProductView();
 }
 
@@ -307,7 +319,7 @@ function addCart(id, qtyN = 1) {
   if (res.msg) toast(res.msg);
   if (!res.ok) return false;
   save();
-  render();
+  syncCardCart(id);
   return true;
 }
 
@@ -318,7 +330,7 @@ function qty(id, d) {
   if (!state.cart.length) resetEmptyConfirm();
   save();
   renderLote();
-  render();
+  syncCardCart(id);
   refreshOpenProductView();
 }
 
@@ -419,7 +431,7 @@ document.addEventListener('click', e => {
         if (!state.cart.length) resetEmptyConfirm();
         save();
         renderLote();
-        render();
+        syncCardCart(id);
         refreshOpenProductView();
         break;
       case 'prefD':
@@ -436,7 +448,7 @@ document.addEventListener('click', e => {
       case 'cat':
         st.cat = v;
         setActive('#cats .cat', 'v', v);
-        render();
+        renderCatalogNow();
         break;
       case 'brand':
         filterDraft.brand = v;
@@ -452,7 +464,7 @@ document.addEventListener('click', e => {
         st.hideSold = $('hideSold').checked;
         buildCats();
         filterDot();
-        render();
+        renderCatalogNow();
         if (isProductPageOpen()) {
           closeProductPage({ restoreScroll: false, includeModal: true });
         } else {
@@ -480,13 +492,17 @@ document.addEventListener('click', e => {
         syncFilterUI();
         buildCats();
         filterDot();
-        render();
+        renderCatalogNow();
         break;
       case 'goHome':
         st.onlyFavs = false;
         $('navHome').classList.add('on');
         $('navFav').classList.remove('on');
-        render();
+        renderCatalogNow();
+        break;
+      case 'retryLoad':
+        $('avail').textContent = 'Cargando...';
+        load();
         break;
       case 'emptyLote':
         if (!state.cart.length) break;
@@ -501,7 +517,7 @@ document.addEventListener('click', e => {
         emptyCart();
         save();
         renderLote();
-        render();
+        syncAllCardsCart();
         refreshOpenProductView();
         toast('Carrito vaciado');
         break;
@@ -540,7 +556,7 @@ if (brandEl) {
       state.st.onlyFavs = false;
       $('navHome').classList.add('on');
       $('navFav').classList.remove('on');
-      render();
+      renderCatalogNow();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (window.scrollY > 0) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -556,7 +572,7 @@ $('q').addEventListener('input', e => {
   state.st.search = e.target.value;
   $('xs').classList.toggle('on', !!state.st.search);
   clearTimeout(qt);
-  qt = setTimeout(render, 160);
+  qt = setTimeout(renderCatalogNow, 160);
 });
 
 $('xs').addEventListener('click', () => {
@@ -566,7 +582,7 @@ $('xs').addEventListener('click', () => {
   state.st.search = '';
   $('q').value = '';
   $('xs').classList.remove('on');
-  render();
+  renderCatalogNow();
 });
 
 $('openF').addEventListener('click', () => {
@@ -581,12 +597,15 @@ $('openLote').addEventListener('click', () => {
 $('navInfo').addEventListener('click', () => openModal('ovInfo'));
 $('navHome').addEventListener('click', () => {
   const wasOnProduct = isProductPageOpen();
+  const wasOnlyFavs = state.st.onlyFavs;
   state.st.onlyFavs = false;
   $('navHome').classList.add('on');
   $('navFav').classList.remove('on');
-  render();
+  if (wasOnlyFavs) {
+    renderCatalogNow();
+  }
   if (wasOnProduct) {
-    closeProductPage({ restoreScroll: true });
+    closeProductPage({ restoreScroll: !wasOnlyFavs });
   }
 });
 $('navFav').addEventListener('click', () => {
@@ -594,7 +613,7 @@ $('navFav').addEventListener('click', () => {
   state.st.onlyFavs = wasOnProduct ? true : !state.st.onlyFavs;
   $('navFav').classList.toggle('on', state.st.onlyFavs);
   $('navHome').classList.toggle('on', !state.st.onlyFavs);
-  render();
+  renderCatalogNow();
   if (wasOnProduct) {
     closeProductPage({ restoreScroll: false });
   }
@@ -610,6 +629,10 @@ async function load(opts = {}) {
   if (isLoadingCatalog) return;
   isLoadingCatalog = true;
 
+  const initialAuto = !initialRouteHandled
+    ? new URLSearchParams(location.search).get('auto')
+    : null;
+
   if (!silent) {
     renderSkeletons();
   }
@@ -622,7 +645,6 @@ async function load(opts = {}) {
     buildCats();
     buildBrands();
     save();
-    render();
 
     if ($('ovLote').classList.contains('open')) {
       renderLote();
@@ -630,11 +652,16 @@ async function load(opts = {}) {
 
     if (!initialRouteHandled) {
       initialRouteHandled = true;
-      const autoParam = new URLSearchParams(location.search).get('auto');
-      if (autoParam) {
-        openProductPage(autoParam, { replace: true });
+      if (initialAuto) {
+        catalogGridDirty = true;
+        if (!openProductPage(initialAuto, { replace: true })) {
+          renderCatalogNow();
+        }
+      } else {
+        renderCatalogNow();
       }
     } else if (isProductPageOpen() && state.detailId) {
+      catalogGridDirty = true;
       const current = byId(state.detailId);
       if (current) {
         const rem = current.isSold ? 0 : Math.max(0, current.stock - getCartQty(current.id));
@@ -645,8 +672,11 @@ async function load(opts = {}) {
         toast('Este modelo ya no está disponible');
         closeProductPage({ restoreScroll: true });
       }
-    } else if (silent && window.scrollY !== prevScrollY) {
-      window.scrollTo(0, prevScrollY);
+    } else {
+      renderCatalogNow();
+      if (silent && window.scrollY !== prevScrollY) {
+        window.scrollTo(0, prevScrollY);
+      }
     }
   } catch (err) {
     console.error(err);

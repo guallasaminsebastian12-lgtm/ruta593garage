@@ -85,7 +85,7 @@ function cardHTML(p, idx) {
       ? `decoding="async"${idx < 2 ? ' fetchpriority="high"' : ''}`
       : 'loading="lazy" decoding="async"';
 
-  return `<article class="card${p.isSold ? ' sold' : ''}">
+  return `<article class="card${p.isSold ? ' sold' : ''}" data-id="${id}">
   <div class="media" data-act="open" data-id="${id}">
     <img src="${esc(p.photo)}"${srcsetAttr} alt="${esc(p.name)}" ${loadAttr}>
     <button type="button" class="fav${fav ? ' on' : ''}" data-act="fav" data-id="${id}" aria-label="Guardar">${HEART(fav)}</button>
@@ -101,6 +101,84 @@ function cardHTML(p, idx) {
   </div></article>`;
 }
 
+const emptyFavsHTML = () =>
+  '<div class="empty">Aún no has guardado modelos con el corazón.<div class="eact"><button type="button" class="ebtn" data-act="goHome">Ver catálogo disponible</button></div></div>';
+
+function findGridCard(id) {
+  const grid = $('grid');
+  if (!grid || id == null) return null;
+  const target = String(id).toLowerCase();
+  for (const card of grid.querySelectorAll('.card[data-id]')) {
+    if (card.dataset.id.toLowerCase() === target) return card;
+  }
+  return null;
+}
+
+function applyCardCartBtn(card, id) {
+  if (!card) return;
+  const btn = card.querySelector('button.addb');
+  if (!btn) return;
+  const inCart = getCartQty(id);
+  btn.classList.toggle('in', inCart > 0);
+  btn.innerHTML = inCart > 0 ? `✓ ${inCart}` : PLUS;
+}
+
+export function syncCardFav(id) {
+  const p = byId(id);
+  const canonicalId = p ? p.id : String(id ?? '');
+  const target = canonicalId.toLowerCase();
+  const isFav = state.favs.some(f => f.toLowerCase() === target);
+
+  const favBadge = $('favN');
+  if (favBadge) {
+    favBadge.textContent = state.favs.length;
+    favBadge.classList.toggle('on', state.favs.length > 0);
+  }
+
+  const card = findGridCard(canonicalId);
+
+  if (state.st.onlyFavs && !isFav) {
+    if (card) card.remove();
+    const grid = $('grid');
+    const remaining = grid ? grid.querySelectorAll('.card[data-id]').length : 0;
+    const countEl = $('count');
+    if (countEl) {
+      countEl.textContent = `${remaining} ${remaining === 1 ? 'pieza' : 'piezas'}`;
+    }
+    if (grid && remaining === 0) {
+      grid.innerHTML = emptyFavsHTML();
+    }
+    return;
+  }
+
+  if (state.st.onlyFavs && isFav && !card) {
+    render();
+    return;
+  }
+
+  if (!card) return;
+  const favBtn = card.querySelector('.fav');
+  if (favBtn) {
+    favBtn.classList.toggle('on', isFav);
+    favBtn.setAttribute('aria-label', isFav ? 'Quitar de guardados' : 'Guardar');
+    favBtn.innerHTML = HEART(isFav);
+  }
+}
+
+export function syncCardCart(id) {
+  const p = byId(id);
+  const canonicalId = p ? p.id : String(id ?? '');
+  applyCardCartBtn(findGridCard(canonicalId), canonicalId);
+}
+
+export function syncAllCardsCart() {
+  const grid = $('grid');
+  if (!grid) return;
+  grid.querySelectorAll('.card[data-id]').forEach(card => {
+    applyCardCartBtn(card, card.dataset.id);
+  });
+}
+
 export function render() {
   const { st } = state;
   const items = filtered();
@@ -114,7 +192,7 @@ export function render() {
   }
 
   if (st.onlyFavs) {
-    $('grid').innerHTML = `<div class="empty">Aún no has guardado modelos con el corazón.<div class="eact"><button type="button" class="ebtn" data-act="goHome">Ver catálogo disponible</button></div></div>`;
+    $('grid').innerHTML = emptyFavsHTML();
     return;
   }
 
@@ -334,7 +412,8 @@ export function renderAvailCount() {
 
 export function renderLoadError() {
   $('avail').textContent = 'Sin conexión';
-  $('grid').innerHTML = '<div class="empty">No se pudo cargar el catálogo en este momento. Intenta recargar la página.</div>';
+  $('grid').innerHTML =
+    '<div class="empty">No se pudo cargar el catálogo en este momento.<div class="eact"><button type="button" class="ebtn" data-act="retryLoad">Reintentar</button></div></div>';
 }
 
 export const openO = id => {
