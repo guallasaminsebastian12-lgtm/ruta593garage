@@ -1,4 +1,5 @@
 import { PAL, STORAGE_KEYS, NEW_COUNT } from './config.js';
+import { extractVehicleBrand } from './api.js';
 
 const readJ = k => {
   try {
@@ -38,8 +39,7 @@ export const state = {
     brand: 'TODAS',
     sort: 'default',
     hideSold: false,
-    onlyFavs: false,
-    shared: new URLSearchParams(location.search).get('auto')
+    onlyFavs: false
   }
 };
 
@@ -65,7 +65,7 @@ export function setCatalog(items) {
   state.all = items.map(p => ({
     ...p,
     isNew: newIds.has(p.id),
-    searchText: normText(`${p.fullModel} ${p.series} ${p.fabricante} ${p.tipoLabel} #${p.id}`)
+    searchText: normText(`${p.fullModel} ${p.series} ${p.fabricante} ${p.vehicleBrand || ''} ${p.tipoLabel} #${p.id}`)
   }));
 
   const byLowerId = new Map(state.all.map(p => [p.id.toLowerCase(), p]));
@@ -113,9 +113,6 @@ export function filtered() {
   const { st, favs } = state;
   let l = [...state.all];
 
-  const shared = st.shared && l.find(p => p.id.toLowerCase() === st.shared.toLowerCase());
-  if (shared) return [shared];
-
   if (st.onlyFavs) l = l.filter(p => favs.includes(p.id));
   if (st.cat !== 'TODOS') l = l.filter(p => p.tipoKey === st.cat);
   if (st.brand !== 'TODAS') l = l.filter(p => p.fabricante.toUpperCase() === st.brand);
@@ -137,6 +134,40 @@ export function filtered() {
   return l.sort((a, b) => (a.isSold - b.isSold) || cmp(a, b));
 }
 
+export function getRelatedProducts(currentItem, limit = 4) {
+  const item = typeof currentItem === 'string' ? byId(currentItem) : currentItem;
+  if (!item || limit <= 0) return [];
+
+  const curId = item.id.toLowerCase();
+  const curBrand = (item.vehicleBrand || extractVehicleBrand(item.name) || '').toLowerCase();
+  const curSeries = item.hasExplicitSeries ? normText(item.series) : '';
+  const curSeriesGroup = curSeries.includes(':') ? curSeries.split(':')[0].trim() : '';
+  const curFab = item.fabricante.toUpperCase();
+
+  return state.all
+    .filter(p => p.id.toLowerCase() !== curId)
+    .map(p => {
+      let score = p.isSold ? 0 : 1000;
+      const pBrand = (p.vehicleBrand || extractVehicleBrand(p.name) || '').toLowerCase();
+      const pSeries = p.hasExplicitSeries ? normText(p.series) : '';
+      const pSeriesGroup = pSeries.includes(':') ? pSeries.split(':')[0].trim() : '';
+
+      if (curSeries && pSeries && curSeries === pSeries) score += 55;
+      else if (curSeriesGroup && pSeriesGroup && curSeriesGroup === pSeriesGroup) score += 22;
+
+      if (curBrand && pBrand && curBrand === pBrand) score += 42;
+      if (p.tipoKey === item.tipoKey) score += 25;
+      if (p.fabricante.toUpperCase() === curFab) score += 10;
+      if (item.price > 0 && p.price > 0 && Math.abs(p.price - item.price) <= item.price * 0.35) {
+        score += 5;
+      }
+      return { p, score };
+    })
+    .sort((a, b) => (b.score - a.score) || (b.p.order - a.p.order))
+    .slice(0, limit)
+    .map(x => x.p);
+}
+
 export function toggleFav(id) {
   const canonical = byId(id)?.id ?? String(id);
   const target = canonical.toLowerCase();
@@ -147,21 +178,47 @@ export function toggleFav(id) {
   return !exists;
 }
 
-export function addToCart(id) {
-  const p = byId(id);
-  if (!p || p.isSold) return { ok: false };
+export function getCartQty(id) {
+  if (id == null) return 0;
+  const target = String(id).toLowerCase();
+  const entry = state.cart.find(c => c.id.toLowerCase() === target);
+  return entry ? entry.qty : 0;
+}
 
-  const e = state.cart.find(c => c.id.toLowerCase() === p.id.toLowerCase());
-  if (e) {
-    if (e.qty >= p.stock) {
-      return { ok: false, msg: `Stock máximo disponible: ${p.stock}` };
-    }
-    e.qty++;
-    return { ok: true, msg: `Cantidad actualizada (${e.qty})` };
+export function addToCart(id, qty = 1) {
+  const p = byId(id);
+  if (!p || p.isSold) return { ok: false, msg: 'Modelo agotado' };
+
+  const addN = Math.floor(Number(qty));
+  if (!Number.isFinite(addN) || addN < 1) {
+    return { ok: false, msg: 'Cantidad inválida' };
   }
 
-  state.cart.push({ id: p.id, qty: 1 });
-  return { ok: true, msg: 'Agregado al carrito' };
+  const e = state.cart.find(c => c.id.toLowerCase() === p.id.toLowerCase());
+  const currentQty = e ? e.qty : 0;
+
+  if (currentQty >= p.stock) {
+    return { ok: false, msg: `Stock máximo disponible: ${p.stock}` };
+  }
+  if (currentQty + addN > p.stock) {
+    const rem = p.stock - currentQty;
+    return {
+      ok: false,
+      msg: rem > 0 ? `Solo puedes agregar ${rem} más (stock: ${p.stock})` : `Stock máximo disponible: ${p.stock}`
+    };
+  }
+
+  if (e) {
+    e.qty += addN;
+    return { ok: true, qty: e.qty, msg: `Cantidad actualizada (${e.qty})` };
+  }
+
+  state.cart.push({ id: p.id, qty: addN });
+  return {
+    ok: true,
+    qty: addN,
+    msg: addN > 1 ? `${addN} unidades agregadas al carrito` : 'Agregado al carrito'
+  };
 }
 
 export function changeQty(id, d) {

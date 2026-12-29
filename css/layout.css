@@ -38,6 +38,7 @@ header.scrolled .top {
   display: flex;
   align-items: center;
   gap: .55rem;
+  cursor: pointer;
 }
 
 .logo {
@@ -288,35 +289,6 @@ header.scrolled .top {
   flex-shrink: 0;
 }
 
-.banner {
-  display: none;
-  padding: .4rem 1rem 0;
-}
-
-.banner div {
-  background: var(--s);
-  border: 1.5px solid var(--ac);
-  border-radius: 16px;
-  padding: .55rem .8rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: .7rem;
-  font-size: .76rem;
-  font-weight: 700;
-}
-
-.banner button {
-  background: var(--ac);
-  color: #fff;
-  border: 0;
-  border-radius: 99px;
-  padding: .34rem .72rem;
-  font-size: .7rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 main {
   padding: .35rem .9rem 0;
 }
@@ -369,10 +341,6 @@ main {
 
 .card.sold {
   opacity: .58;
-}
-
-.card.hl {
-  border: 2px solid var(--ac);
 }
 
 .media {
