@@ -407,21 +407,32 @@
 .lopt {
   display: flex;
   align-items: center;
-  gap: .38rem;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  gap: .4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lopt::-webkit-scrollbar {
+  display: none;
 }
 
 .lopt > small {
   font-size: .7rem;
   font-weight: 700;
   color: var(--ink2);
+  width: 52px;
   min-width: 52px;
+  flex-shrink: 0;
 }
 
-.lopt .fc2 {
+.lopt [data-act="prefD"],
+.lopt [data-act="prefP"] {
   min-height: 32px;
-  padding: .3rem .72rem;
-  font-size: .71rem;
+  padding: 0 .68rem;
+  font-size: .74rem;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: #F6F7F9;
   border: 1px solid #E7E9EE;
   color: var(--ink2);
@@ -429,7 +440,8 @@
   align-items: center;
 }
 
-.lopt .fc2.on {
+.lopt [data-act="prefD"].on,
+.lopt [data-act="prefP"].on {
   background: var(--dk);
   border-color: var(--dk);
   color: #FFFFFF;
