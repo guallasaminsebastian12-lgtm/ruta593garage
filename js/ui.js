@@ -7,6 +7,9 @@ export const $ = id => document.getElementById(id);
 const SHARE_ICON =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
 
+const TRUCK_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>';
+
 let tt;
 export function toast(m) {
   const t = $('toast');
@@ -367,10 +370,10 @@ export function renderLote(noticeLines = null) {
 
   const noticeHTML =
     Array.isArray(noticeLines) && noticeLines.length
-      ? `<div role="alert" style="background:var(--ac-soft);border:1px solid #FFD2BF;color:#9A3412;border-radius:16px;padding:.72rem .88rem;font-size:.75rem;font-weight:600;line-height:1.42">
-          <b style="display:block;color:#C2410C;margin-bottom:.2rem">Actualizamos tu carrito:</b>
+      ? `<div class="lote-alert" role="alert">
+          <b>Actualizamos tu carrito:</b>
           ${noticeLines.map(line => `<div>• ${esc(line)}</div>`).join('')}
-          ${items.length ? '<div style="margin-top:.32rem;color:var(--ink2)">Revisa el pedido y vuelve a pulsar enviar si deseas continuar.</div>' : ''}
+          ${items.length ? '<div class="lote-alert-sub">Revisa el pedido y vuelve a pulsar enviar si deseas continuar.</div>' : ''}
         </div>`
       : '';
 
@@ -382,25 +385,21 @@ export function renderLote(noticeLines = null) {
     return;
   }
 
-  let total = 0;
-  $('loteBody').innerHTML =
-    noticeHTML +
-    items
-      .map(p => {
-        const i = esc(p.id);
-        const sub = p.price > 0 ? p.price * p.qty : 0;
-        total += sub;
-        const thumb = p.photoSm || p.photo;
-        return `<div class="li"><img src="${esc(thumb)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
-    <div class="lm"><div class="lt"><b>${esc(p.name)}</b><button type="button" class="rm" data-act="rm" data-id="${i}" aria-label="Quitar">${TRASH}</button></div>
-    <span class="ls"><i style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${state.catColor[p.tipoKey] || '#999'};margin-right:.3rem"></i>${esc(p.tipoLabel)} • #${i} • ${money(p.price)} c/u</span>
-    <div class="lb"><div class="q"><button type="button" data-act="qty" data-id="${i}" data-d="-1" aria-label="Menos">−</button><em>${p.qty}</em><button type="button" data-act="qty" data-id="${i}" data-d="1" aria-label="Más">+</button></div><span class="lp">${money(sub)}</span></div></div></div>`;
-      })
-      .join('');
+  const shipHTML = `<div class="lote-ship">${TRUCK_ICON}<span>Blísters protegidos • Entregas en Quito y Servientrega</span></div>`;
 
-  if (noticeHTML) {
-    $('loteBody').scrollTop = 0;
-  }
+  let total = 0;
+  const cardsHTML = items
+    .map(p => {
+      const i = esc(p.id);
+      const sub = p.price > 0 ? p.price * p.qty : 0;
+      total += sub;
+      const thumb = p.photoSm || p.photo;
+      return `<div class="li"><img src="${esc(thumb)}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+    <div class="lm"><div class="lt"><b>${esc(p.name)}</b><button type="button" class="rm" data-act="rm" data-id="${i}" aria-label="Quitar">${TRASH}</button></div>
+    <span class="ls">${esc(p.tipoLabel)} • #${i}</span>
+    <div class="lb"><span class="lp">${money(sub)}</span><div class="q"><button type="button" data-act="qty" data-id="${i}" data-d="-1" aria-label="Menos">−</button><em>${p.qty}</em><button type="button" data-act="qty" data-id="${i}" data-d="1" aria-label="Más">+</button></div></div></div></div>`;
+    })
+    .join('');
 
   const { delivery, payment } = state.prefs;
   const deliveryOpts = ['Quito (entrega local)', 'Servientrega (provincia)']
@@ -410,13 +409,23 @@ export function renderLote(noticeLines = null) {
     .map(v => `<button type="button" class="fc2${payment === v ? ' on' : ''}" data-act="prefP" data-v="${esc(v)}">${esc(v)}</button>`)
     .join('');
 
-  $('loteFoot').innerHTML = `<div class="lopts">
+  const prefsHTML = `<div class="lopts">
     <div class="lopt"><small>Entrega</small>${deliveryOpts}</div>
     <div class="lopt"><small>Pago</small>${paymentOpts}</div>
+  </div>`;
+
+  $('loteBody').innerHTML = noticeHTML + shipHTML + cardsHTML + prefsHTML;
+
+  if (noticeHTML) {
+    $('loteBody').scrollTop = 0;
+  }
+
+  $('loteFoot').innerHTML = `<div class="sum">
+    <div class="sr"><span>Subtotal (${n} ${n === 1 ? 'auto' : 'autos'})</span><b>${money(total)}</b></div>
+    <div class="sr"><span>Envío</span><span class="sr-ship">Se coordina por WhatsApp</span></div>
+    <div class="sr t"><span>Total</span><span>${money(total)}</span></div>
   </div>
-  <div class="sum"><div class="sr"><span>Autos (${n})</span><span>${money(total)}</span></div><div class="sr"><span>Envío</span><span>Se coordina por WhatsApp</span></div><div class="sr t"><span>Total estimado</span><span>${money(total)}</span></div></div>
-  <button type="button" class="pb g" data-act="checkout">${WAICON}Enviar pedido por WhatsApp</button>
-  <button type="button" class="keep" data-act="close">Seguir viendo autos</button>`;
+  <button type="button" class="pb g" data-act="checkout">${WAICON}Enviar pedido por WhatsApp</button>`;
 }
 
 export function renderSkeletons() {

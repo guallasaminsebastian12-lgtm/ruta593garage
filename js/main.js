@@ -555,11 +555,11 @@ document.addEventListener('click', e => {
         break;
       case 'prefD':
         state.prefs.delivery = state.prefs.delivery === v ? '' : v;
-        setActive('#loteFoot [data-act="prefD"]', 'v', state.prefs.delivery);
+        setActive('#ovLote [data-act="prefD"]', 'v', state.prefs.delivery);
         break;
       case 'prefP':
         state.prefs.payment = state.prefs.payment === v ? '' : v;
-        setActive('#loteFoot [data-act="prefP"]', 'v', state.prefs.payment);
+        setActive('#ovLote [data-act="prefP"]', 'v', state.prefs.payment);
         break;
       case 'checkout':
         checkout();
