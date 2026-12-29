@@ -1,0 +1,90 @@
+:root {
+  --bg: #F6F7F9;
+  --s: #FFFFFF;
+  --soft: #ECEEF2;
+  --ink: #121316;
+  --ink2: #666B75;
+  --mut: #9AA0AA;
+  --bd: #E7E9EE;
+  --ac: #FF4D00;
+  --ac-soft: #FFF1EB;
+  --dk: #141518;
+  --wa: #16A34A;
+  --sold: #DC2626;
+  --sh: 0 2px 12px rgba(18, 19, 22, .04);
+  --sh-lg: 0 12px 28px rgba(18, 19, 22, .10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.38;
+  padding-bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px));
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.empty {
+  text-align: center;
+  padding: 3.2rem 1.2rem;
+  color: var(--ink2);
+  font-size: .84rem;
+  grid-column: 1 / -1;
+  line-height: 1.5;
+}
+
+.sk {
+  aspect-ratio: 3 / 4.6;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #EAECF0 25%, #F4F5F7 50%, #EAECF0 75%);
+  background-size: 200% 100%;
+  animation: sh 1.2s infinite;
+}
+
+@keyframes sh {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.toast {
+  position: fixed;
+  top: 4.5rem;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  background: var(--dk);
+  color: #fff;
+  padding: .5rem .95rem;
+  border-radius: 99px;
+  font-size: .74rem;
+  font-weight: 700;
+  z-index: 70;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
