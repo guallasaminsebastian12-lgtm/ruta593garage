@@ -46,6 +46,7 @@ const filterDraft = {
 
 let historyDepth = 0;
 let savedCatalogScrollY = 0;
+let hdrScrolled = false;
 let pdSelectedQty = 1;
 let navigatingBack = false;
 let closingToCatalog = false;
@@ -59,6 +60,22 @@ let emptyTimer;
 
 let initialRouteHandled = false;
 let isLoadingCatalog = false;
+
+function updateHeaderScroll() {
+  const hdr = $('hdr');
+  if (!hdr) return;
+  if (
+    !hdrScrolled &&
+    window.scrollY > 96 &&
+    document.documentElement.scrollHeight - window.innerHeight > 180
+  ) {
+    hdrScrolled = true;
+    hdr.classList.add('scrolled');
+  } else if (hdrScrolled && window.scrollY < 20) {
+    hdrScrolled = false;
+    hdr.classList.remove('scrolled');
+  }
+}
 
 function buildProductUrl(id) {
   const url = new URL(location.href);
@@ -148,8 +165,8 @@ export function openProductPage(id, opts = {}) {
 
   if (!preserveScroll) {
     window.scrollTo(0, 0);
-    $('hdr').classList.remove('scrolled');
   }
+  updateHeaderScroll();
   return true;
 }
 
@@ -160,7 +177,7 @@ function showCatalogDom(targetScrollY) {
   pdSelectedQty = 1;
   document.title = DEFAULT_TITLE;
   window.scrollTo(0, targetScrollY);
-  $('hdr').classList.toggle('scrolled', targetScrollY > 48);
+  updateHeaderScroll();
 }
 
 function closeProductPage(opts = {}) {
@@ -238,9 +255,9 @@ window.addEventListener('popstate', e => {
     }
     if (postCloseScrollY !== null) {
       window.scrollTo(0, postCloseScrollY);
-      $('hdr').classList.toggle('scrolled', postCloseScrollY > 48);
       postCloseScrollY = null;
     }
+    updateHeaderScroll();
     return;
   }
 
@@ -336,13 +353,7 @@ function checkout() {
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
 }
 
-window.addEventListener(
-  'scroll',
-  () => {
-    $('hdr').classList.toggle('scrolled', window.scrollY > 48);
-  },
-  { passive: true }
-);
+window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
